@@ -1,34 +1,21 @@
 # docker-MSDIAL.console
 
-MSDIAL.console in a Docker Image
+Run MS-DIAL Console 5.5.261105 in Docker to process LC-MS data and export mzTab-M results.
 
-## Build the image
+## Pull the published image
 
-From the repository root, build the image for the Linux x86-64 release of MS-DIAL Console 5.5.261105.
-
-```sh
-docker build --platform linux/amd64 -t msdial-console:5.5.261105 .
-```
-
-## Publish to GitHub Container Registry
-
-From the repository root, sign in with a GitHub account that can publish packages to `systemsomicslab`. Replace `YOUR_GITHUB_USERNAME` with your username and enter a personal access token (classic) with `write:packages` at the password prompt.
+Pull the public Linux x86-64 image from any directory. The LC-MS examples below use this image directly. [GitHub Container Registry package](https://github.com/orgs/systemsomicslab/packages/container/package/msdial-console)
 
 ```sh
-docker login ghcr.io -u YOUR_GITHUB_USERNAME
-docker buildx build --platform linux/amd64 \
-  --label org.opencontainers.image.source=https://github.com/systemsomicslab/docker-MSDIAL.console \
-  --tag ghcr.io/systemsomicslab/msdial-console:5.5.261105 --push .
+docker pull --platform linux/amd64 ghcr.io/systemsomicslab/msdial-console:5.5.261105
 ```
-
-The source label links the package to this repository. New packages start private. To allow anyone to pull the image, open the package settings on GitHub and change its visibility to **Public**. [GitHub Container Registry guide](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-container-registry)
 
 ## Run the console
 
 Run the image to display the available MS-DIAL commands.
 
 ```sh
-docker run --rm --platform linux/amd64 msdial-console:5.5.261105
+docker run --rm --platform linux/amd64 ghcr.io/systemsomicslab/msdial-console:5.5.261105
 ```
 
 ## Generate an LC-MS method template
@@ -37,7 +24,7 @@ Run this command from the directory where you want to save `method.txt`. It moun
 
 ```sh
 docker run --rm --platform linux/amd64 -v "$PWD:/data" \
-  msdial-console:5.5.261105 template lcms -o method.txt
+  ghcr.io/systemsomicslab/msdial-console:5.5.261105 template lcms -o method.txt
 ```
 
 ## Export aligned LC-MS results as mzTab-M
@@ -49,7 +36,7 @@ With the generated method, MS-DIAL aligns the samples by default and automatical
 ```sh
 mkdir -p results
 docker run --rm --platform linux/amd64 -v "$PWD:/data" \
-  msdial-console:5.5.261105 lcms \
+  ghcr.io/systemsomicslab/msdial-console:5.5.261105 lcms \
   --input /data/input --method /data/method.txt --output /data/results
 ```
 
@@ -91,7 +78,7 @@ Together with alignment: True
 EOF
 
 docker run --rm --platform linux/amd64 -v "$PWD:/data" \
-  msdial-console:5.5.261105 lcms \
+  ghcr.io/systemsomicslab/msdial-console:5.5.261105 lcms \
   --input /data/input --method /data/method.txt --output /data/results
 ```
 
@@ -143,3 +130,24 @@ java -jar "$validator" -c "$validation_file" -level Info -s
 ```
 
 Check the validation summaries as well as the exit status. `Warn-2056` reports `line -1` when a file contains summary and feature tables without an identification evidence table. The warning applies to the whole file. jmzTab-M 1.0.8 returns exit code 1 for warnings as well as errors.
+
+## Build the image
+
+For an optional local build, run this command from the repository root. You can substitute the local tag `msdial-console:5.5.261105` in the `docker run` commands above.
+
+```sh
+docker build --platform linux/amd64 -t msdial-console:5.5.261105 .
+```
+
+## Publish to GitHub Container Registry
+
+From the repository root, sign in with a GitHub account that can publish packages to `systemsomicslab`. Replace `YOUR_GITHUB_USERNAME` with your username and enter a personal access token (classic) with `write:packages` at the password prompt.
+
+```sh
+docker login ghcr.io -u YOUR_GITHUB_USERNAME
+docker buildx build --platform linux/amd64 \
+  --label org.opencontainers.image.source=https://github.com/systemsomicslab/docker-MSDIAL.console \
+  --tag ghcr.io/systemsomicslab/msdial-console:5.5.261105 --push .
+```
+
+The source label links the package to this repository. For a new package, select **Public** in its GitHub package settings to allow anonymous pulls. [GitHub Container Registry guide](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-container-registry)
