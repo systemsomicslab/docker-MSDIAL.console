@@ -141,6 +141,17 @@ docker build --platform linux/amd64 -t msdial-console:5.5.261105 .
 
 ## Publish to GitHub Container Registry
 
+Push a version tag to build the tagged commit for `linux/amd64`. For example, `v5.5.261105` and `5.5.261105` both publish `ghcr.io/systemsomicslab/msdial-console:5.5.261105`. Prerelease suffixes such as `-rc.1` carry through to the image tag. The workflow signs in with the repository's `GITHUB_TOKEN`.
+
+```sh
+git tag v5.5.261105
+git push origin refs/tags/v5.5.261105
+```
+
+To package a newer MS-DIAL release, update the download URL and SHA-256 checksum in the Dockerfile before tagging that commit.
+
+### Publish manually
+
 From the repository root, sign in with a GitHub account that can publish packages to `systemsomicslab`. Replace `YOUR_GITHUB_USERNAME` with your username and enter a personal access token (classic) with `write:packages` at the password prompt.
 
 ```sh
