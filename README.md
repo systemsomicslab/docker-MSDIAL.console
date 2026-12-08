@@ -9,7 +9,7 @@ The Dockerfile uses the vendor-unsupported Linux build. **This build supports on
 Pull the public Linux x86-64 image from any directory. The LC-MS examples below use this image directly. [GitHub Container Registry package](https://github.com/orgs/systemsomicslab/packages/container/package/msdial-console)
 
 ```sh
-docker pull --platform linux/amd64 ghcr.io/systemsomicslab/msdial-console:5.5.261105
+docker pull --platform linux/amd64 ghcr.io/systemsomicslab/msdial-console:5.5.261105-r1
 ```
 
 ## Run the console
@@ -17,15 +17,17 @@ docker pull --platform linux/amd64 ghcr.io/systemsomicslab/msdial-console:5.5.26
 Run the image to display the available MS-DIAL commands.
 
 ```sh
-docker run --rm --platform linux/amd64 ghcr.io/systemsomicslab/msdial-console:5.5.261105
+docker run --rm --platform linux/amd64 \
+  ghcr.io/systemsomicslab/msdial-console:5.5.261105-r1 /opt/msdial/MSDIALCUI --help
 ```
 
 ### Check the console version
 
-The image tag `5.5.261105` identifies the upstream MS-DIAL release. The maintainers rebuilt the vendor-unsupported console from that same release commit (`b0305d327`) on December 8, 2026. The console uses its build date (`YYMMDD`) as the last part of its version, so `--version` reports `5.5.261208`. [Upstream release notes for builds without vendor libraries](https://github.com/systemsomicslab/MsdialWorkbench/releases/tag/MSDIAL-v5.5.261105)
+Image tag `5.5.261105-r1` packages upstream MS-DIAL release `5.5.261105`. The maintainers rebuilt the vendor-unsupported console from that same release commit (`b0305d327`) on December 8, 2026. The console uses its build date (`YYMMDD`) as the last part of its version, so `--version` reports `5.5.261208`. [Upstream release notes for builds without vendor libraries](https://github.com/systemsomicslab/MsdialWorkbench/releases/tag/MSDIAL-v5.5.261105)
 
 ```sh
-docker run --rm --platform linux/amd64 ghcr.io/systemsomicslab/msdial-console:5.5.261105 --version
+docker run --rm --platform linux/amd64 \
+  ghcr.io/systemsomicslab/msdial-console:5.5.261105-r1 /opt/msdial/MSDIALCUI --version
 ```
 
 ## Generate an LC-MS method template
@@ -34,7 +36,7 @@ Run this command from the directory where you want to save `method.txt`. It moun
 
 ```sh
 docker run --rm --platform linux/amd64 -v "$PWD:/data" \
-  ghcr.io/systemsomicslab/msdial-console:5.5.261105 template lcms -o method.txt
+  ghcr.io/systemsomicslab/msdial-console:5.5.261105-r1 /opt/msdial/MSDIALCUI template lcms -o method.txt
 ```
 
 ## Export aligned LC-MS results as mzTab-M
@@ -46,7 +48,7 @@ With the generated method, MS-DIAL aligns the samples by default and automatical
 ```sh
 mkdir -p results
 docker run --rm --platform linux/amd64 -v "$PWD:/data" \
-  ghcr.io/systemsomicslab/msdial-console:5.5.261105 lcms \
+  ghcr.io/systemsomicslab/msdial-console:5.5.261105-r1 /opt/msdial/MSDIALCUI lcms \
   --input /data/input --method /data/method.txt --output /data/results
 ```
 
@@ -88,7 +90,7 @@ Together with alignment: True
 EOF
 
 docker run --rm --platform linux/amd64 -v "$PWD:/data" \
-  ghcr.io/systemsomicslab/msdial-console:5.5.261105 lcms \
+  ghcr.io/systemsomicslab/msdial-console:5.5.261105-r1 /opt/msdial/MSDIALCUI lcms \
   --input /data/input --method /data/method.txt --output /data/results
 ```
 
@@ -143,19 +145,19 @@ Check the validation summaries as well as the exit status. `Warn-2056` reports `
 
 ## Build the image
 
-For an optional local build, run this command from the repository root. You can substitute the local tag `msdial-console:5.5.261105` in the `docker run` commands above.
+For an optional local build, run this command from the repository root. You can substitute the local tag `msdial-console:5.5.261105-r1` in the `docker run` commands above.
 
 ```sh
-docker build --platform linux/amd64 -t msdial-console:5.5.261105 .
+docker build --platform linux/amd64 -t msdial-console:5.5.261105-r1 .
 ```
 
 ## Publish to GitHub Container Registry
 
-Push a version tag to build the tagged commit for `linux/amd64`. For example, `v5.5.261105` and `5.5.261105` both publish `ghcr.io/systemsomicslab/msdial-console:5.5.261105`. Prerelease suffixes such as `-rc.1` carry through to the image tag. The workflow signs in with the repository's `GITHUB_TOKEN`.
+Push a version tag to build the tagged commit for `linux/amd64`. For example, `v5.5.261105-r1` and `5.5.261105-r1` both publish `ghcr.io/systemsomicslab/msdial-console:5.5.261105-r1`. Prerelease suffixes such as `-rc.1` carry through to the image tag. The workflow signs in with the repository's `GITHUB_TOKEN`.
 
 ```sh
-git tag v5.5.261105
-git push origin refs/tags/v5.5.261105
+git tag v5.5.261105-r1
+git push origin refs/tags/v5.5.261105-r1
 ```
 
 To package a newer MS-DIAL release, update the download URL and SHA-256 checksum in the Dockerfile before tagging that commit.
@@ -168,7 +170,7 @@ From the repository root, sign in with a GitHub account that can publish package
 docker login ghcr.io -u YOUR_GITHUB_USERNAME
 docker buildx build --platform linux/amd64 \
   --label org.opencontainers.image.source=https://github.com/systemsomicslab/docker-MSDIAL.console \
-  --tag ghcr.io/systemsomicslab/msdial-console:5.5.261105 --push .
+  --tag ghcr.io/systemsomicslab/msdial-console:5.5.261105-r1 --push .
 ```
 
 The source label links the package to this repository. For a new package, select **Public** in its GitHub package settings to allow anonymous pulls. [GitHub Container Registry guide](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-container-registry)

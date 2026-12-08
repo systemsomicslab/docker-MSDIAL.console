@@ -13,5 +13,3 @@ RUN unzip -q /tmp/msdial.zip -d /msdial \
 FROM mcr.microsoft.com/dotnet/runtime-deps:8.0-bookworm-slim
 COPY --from=unpack /msdial/ /opt/msdial/
 WORKDIR /data
-ENTRYPOINT ["/opt/msdial/MSDIALCUI"]
-CMD ["--help"]
