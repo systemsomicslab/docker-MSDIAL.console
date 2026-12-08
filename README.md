@@ -20,6 +20,14 @@ Run the image to display the available MS-DIAL commands.
 docker run --rm --platform linux/amd64 ghcr.io/systemsomicslab/msdial-console:5.5.261105
 ```
 
+### Check the console version
+
+The image tag `5.5.261105` identifies the upstream MS-DIAL release. The maintainers rebuilt the vendor-unsupported console from that same release commit (`b0305d327`) on December 8, 2026. The console uses its build date (`YYMMDD`) as the last part of its version, so `--version` reports `5.5.261208`. [Upstream release notes for builds without vendor libraries](https://github.com/systemsomicslab/MsdialWorkbench/releases/tag/MSDIAL-v5.5.261105)
+
+```sh
+docker run --rm --platform linux/amd64 ghcr.io/systemsomicslab/msdial-console:5.5.261105 --version
+```
+
 ## Generate an LC-MS method template
 
 Run this command from the directory where you want to save `method.txt`. It mounts the current directory at `/data`, the console's working directory.
