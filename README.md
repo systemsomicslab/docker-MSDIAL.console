@@ -2,6 +2,8 @@
 
 Run MS-DIAL Console 5.5.261105 in Docker to process LC-MS data and export mzTab-M results.
 
+The Dockerfile uses the vendor-unsupported Linux build. **This build supports only mzML (`.mzML`) files as raw data input.** Convert instrument-native raw files to mzML before processing. [Download the vendor-unsupported MS-DIAL Console archive](https://github.com/systemsomicslab/MsdialWorkbench/releases/download/MSDIAL-v5.5.261105/MSDIAL.console.v5.5.261105-linux-net8-vendor-unsupported.zip)
+
 ## Pull the published image
 
 Pull the public Linux x86-64 image from any directory. The LC-MS examples below use this image directly. [GitHub Container Registry package](https://github.com/orgs/systemsomicslab/packages/container/package/msdial-console)

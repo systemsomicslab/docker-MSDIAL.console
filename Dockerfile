@@ -5,8 +5,8 @@ FROM --platform=$BUILDPLATFORM alpine:3.23 AS unpack
 ARG TARGETARCH
 RUN test "$TARGETARCH" = amd64 || { echo 'Build MS-DIAL with --platform=linux/amd64' >&2; exit 1; }
 
-ADD --checksum=sha256:ff677bf9ff5d2193f46422b0edaaa7ed00a68c139adc9d94fdbaaf0c44e4b011 \
-    https://github.com/systemsomicslab/MsdialWorkbench/releases/download/MSDIAL-v5.5.261105/MSDIAL.console.v5.5.261105-linux-net8.zip /tmp/msdial.zip
+ADD --checksum=sha256:84ce35b6be2797ed26e4965aa3122d1afb8de74652492ea2f94602419edda049 \
+    https://github.com/systemsomicslab/MsdialWorkbench/releases/download/MSDIAL-v5.5.261105/MSDIAL.console.v5.5.261105-linux-net8-vendor-unsupported.zip /tmp/msdial.zip
 RUN unzip -q /tmp/msdial.zip -d /msdial \
     && chmod 0755 /msdial/MSDIALCUI /msdial/createdump
 
