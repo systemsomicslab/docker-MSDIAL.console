@@ -12,6 +12,8 @@ Pull the public Linux x86-64 image from any directory. The LC-MS examples below 
 docker pull --platform linux/amd64 ghcr.io/systemsomicslab/msdial-console:5.5.261105
 ```
 
+Galaxy Docker jobs use `ghcr.io/systemsomicslab/msdial-console:5.5.261105-galaxy.1`. This image lets Galaxy start its job shell and call the console at `/opt/msdial/MSDIALCUI`.
+
 ## Run the console
 
 Run the image to display the available MS-DIAL commands.
@@ -159,6 +161,8 @@ git push origin refs/tags/v5.5.261105
 ```
 
 To package a newer MS-DIAL release, update the download URL and SHA-256 checksum in the Dockerfile before tagging that commit.
+
+Tags ending in `-galaxy.N` build `Dockerfile.galaxy`, which pins the published console image by digest. For a new MS-DIAL release, publish its console image first, then update the base tag and digest in `Dockerfile.galaxy` before creating the Galaxy tag.
 
 ### Publish manually
 

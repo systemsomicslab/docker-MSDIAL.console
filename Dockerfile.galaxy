@@ -1,0 +1,3 @@
+FROM ghcr.io/systemsomicslab/msdial-console:5.5.261105@sha256:56a900efcbacde14c75ddbd85db9888992ea9a1e737e84292655ab93927c407d
+ENTRYPOINT []
+CMD ["/opt/msdial/MSDIALCUI", "--help"]

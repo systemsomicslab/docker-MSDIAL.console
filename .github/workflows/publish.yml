@@ -28,9 +28,23 @@ jobs:
       - name: Build and publish the versioned image
         run: |
           version="${GITHUB_REF_NAME#v}"
+          dockerfile=Dockerfile
+          if [[ "$version" == *-galaxy.* ]]; then
+            dockerfile=Dockerfile.galaxy
+          fi
           docker buildx build --platform linux/amd64 \
+            --file "$dockerfile" \
             --tag "ghcr.io/systemsomicslab/msdial-console:$version" \
             --label "org.opencontainers.image.version=$version" \
             --label "org.opencontainers.image.source=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" \
             --label "org.opencontainers.image.revision=$GITHUB_SHA" \
             --push .
+
+      - name: Check that Galaxy can run a job script
+        if: contains(github.ref_name, '-galaxy.')
+        run: |
+          image="ghcr.io/systemsomicslab/msdial-console:${GITHUB_REF_NAME#v}"
+          job=$(mktemp -d)
+          cp tests/galaxy-job.sh "$job/tool_script.sh"
+          docker run --rm --volume "$job:/job" "$image" /bin/sh /job/tool_script.sh
+          test -s "$job/method.txt"
