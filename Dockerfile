@@ -11,5 +11,8 @@ RUN unzip -q /tmp/msdial.zip -d /msdial \
     && chmod 0755 /msdial/MSDIALCUI /msdial/createdump
 
 FROM mcr.microsoft.com/dotnet/runtime-deps:8.0-bookworm-slim
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends python3 \
+    && rm -rf /var/lib/apt/lists/*
 COPY --from=unpack /msdial/ /opt/msdial/
 WORKDIR /data
