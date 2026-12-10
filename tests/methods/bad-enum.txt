@@ -1,0 +1,10 @@
+# Values outside the choices the 5.5.261105 reader accepts.
+# The first four are recorded as APPLIED in the key record although the default is kept.
+Ion mode: Both
+Acquisition type: DIA
+Smoothing method: Gaussian
+Solvent type: hcoonh4
+# These three are recorded as unusable.
+Blank filtering: SampleMax
+Lipid RT check: maybe
+Lipid RT check operating point: Loose

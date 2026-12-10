@@ -1,0 +1,4 @@
+# A preview-only value that is neither True nor False refuses the run, rather than running it in full.
+Execute automatic RT correction for alignment: True
+Together with alignment: True
+Automatic RT correction preview only: yes

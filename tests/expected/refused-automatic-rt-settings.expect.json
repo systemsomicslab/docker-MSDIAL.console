@@ -1,0 +1,16 @@
+{
+ "method_file": "refused-automatic-rt-settings.txt",
+ "exit_code": 2,
+ "findings": [
+  [
+   "refusal",
+   "automatic-rt-correction-settings",
+   null
+  ],
+  [
+   "refusal",
+   "automatic-rt-correction-settings",
+   null
+  ]
+ ]
+}

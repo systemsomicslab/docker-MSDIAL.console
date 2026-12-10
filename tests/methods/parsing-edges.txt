@@ -1,0 +1,86 @@
+# Value-parsing edge cases of the 5.5.261105 LC-MS reader; the key record of the real Console is in tests/expected.
+# The line 'Retention time tolerance for alignment' holds a non-ASCII character, which the reader decodes as '?'.
+Retention time begin: NaN
+Retention time end: Infinity
+MS1 mass range begin: infinity
+MS1 mass range end: -Infinity
+MS2 mass range begin: 1e400
+MS2 mass range end: 1,5
+Mass slice width: +.5
+Sigma window value: 5.
+Amplitude cut off: 1e-3
+Keep isotope range: 0x10
+Smoothing level: 5.0
+Average peak width: 5.5
+Minimum peak width: 1e1
+Minimum peak height: 500.0
+Max charge number: +3
+Exclude after precursor: TRUE
+Keep original precursor isotopes: yes
+Ion mode: BOTH
+Target omics: proteomics
+Acquisition type: dia
+Smoothing method: 99
+MS1 data type: profile
+MS2 data type: Profiled
+Machine category: lcms
+Solvent type: hcoonh4
+Accuracy type: ISACCURATE
+Blank filtering: 1
+LBM annotator priority:  +2
+Alignment light mode: 1
+Lipid RT check: AUTO
+Lipid RT check operating point: 1
+Automatic RT correction anchor mode: user_only
+Automatic RT correction anchor peak selection mode: weighted
+RT correction peak selection mode: 1
+Number of threads: 0
+Retention time tolerance for alignment: ∞
+Smoothing method: simplemovingaverage, binomialfilter
+RT correction peak selection mode: Gaussian
+Blank filtering: 2
+Searched adduct ions: [M+H]+, bad, [M+Na]+
+Exclude mass list: 149 0.5; 207:0.5
+LBM annotator priority: 2.0
+Execute RT correction: False
+Automatic RT correction anchor peak selection rt weight: NaN
+RT correction peak selection RT weight: 1.5
+: empty key
+Ion mode = Negative
+MSP file path: "C:\libs\x.msp"
+Text DB file path: 'unbalanced"
+Isotope text DB file path: "   "
+TARGET OMICS: Lipidomics
+target omics: Metabolomics
+Ionization ESI
+x
+Searched lipid class: PC [M+H]+; PE [M+H]+;LPC [M+H]+;pc [M+H]+;PC [M+X]+
+Retention time begin: nan
+Retention time begin: NAN
+Retention time begin: +Infinity
+Retention time begin: -nan
+Retention time begin: Inf
+Retention time begin: +NaN
+Retention time begin: 1e+5
+Retention time begin: 1E5
+Retention time begin: .e1
+Retention time begin: 1.e1
+Retention time begin: 00.5
+Retention time begin: 1_000
+Retention time begin: 1 000
+Retention time begin: 5-
+Blank filtering: -0
+Blank filtering: +1
+Blank filtering: SampleMaxOverBlankAve,SampleAveOverBlankAve
+Blank filtering: 1, 0
+Blank filtering: samplemaxoverblankave , sampleaveoverblankave
+Blank filtering: 01
+Blank filtering: 1.0
+Minimum peak height: 1e3
+Minimum peak height: 2147483648
+Minimum peak height: 2147483647.0000000001
+Minimum peak height: -0.0
+Minimum peak height: 1000.0000000001
+Number of threads: 1.0000000001
+LBM annotator priority: 00
+LBM annotator priority: 2147483648

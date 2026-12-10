@@ -1,0 +1,3 @@
+# A shorthand key that disagrees with the fold change.
+Fold change for blank filtering: 3
+Sample average / blank average: 5

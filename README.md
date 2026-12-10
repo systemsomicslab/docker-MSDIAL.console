@@ -143,6 +143,33 @@ java -jar "$validator" -c "$validation_file" -level Info -s
 
 Check the validation summaries as well as the exit status. `Warn-2056` reports `line -1` when a file contains summary and feature tables without an identification evidence table. The warning applies to the whole file. jmzTab-M 1.0.8 returns exit code 1 for warnings as well as errors.
 
+## Check an LC-MS method file before a run
+
+The Console runs with whatever it can read from a method file. A misspelt key, a value it cannot parse, or an older enum key given a value it does not take is reported on the console and in `method.keys.json`, but the run goes ahead with the default. Some combinations stop the run before any data are read. This repository describes the LC-MS method file of the packaged release and checks a file the way that release reads it, without running MS-DIAL.
+
+- `schema/msdial-console-method-lcms-5.5.261105.schema.json` is a JSON Schema (draft 2020-12) of the key/value map an LC-MS method file of MS-DIAL Console 5.5.261105 parses to. It is generated from the release tag `MSDIAL-v5.5.261105` (commit `b0305d327`), the template that release writes, and the release's own parameter defaults. It lists the 180 keys the release's LC-MS reader recognises and 20 older spellings it still accepts (marked `deprecated`), each with its type, accepted values, range, default and source line. Keys are lower-cased in the schema, because the Console matches keys in any letter case. Line-format rules (first `:` or `=`, `#` comment lines, quotes, last line wins), the start-up refusals and the order-dependent keys are documented in its `x-msdial-*` annotations. JSON Schema cannot express them, so the schema alone does not check them. [How the schema is generated](GENERATED.md)
+- `tools/validate_method.py` checks a method file the way the release reads it. It parses the file as the Console does, reports the same applied, unrecognised, unusable, blank and repeated keys as the Console's `method.keys.json`, and validates every value against the schema. It applies the start-up refusals the release decides from the method file alone and warns about values that are recorded as applied but not used, dropped adduct and lipid-class entries, keys whose effect depends on their order (`Searched lipid class`), and one setting written under two spellings. It needs Python 3.8 or newer and no other packages.
+
+```sh
+python3 tools/validate_method.py method.txt
+```
+
+| Exit status | Meaning |
+| --- | --- |
+| 0 | The file reads as written. |
+| 1 | Warnings: the Console would run, but not exactly as the file reads (for example an unrecognised key or an unusable value). |
+| 2 | The Console would refuse the file before processing any data, or the file cannot be read. |
+
+`--json` prints the findings as JSON, `--keys-json` only the key record the Console would write, and `--instance` the parsed key/value map for any JSON Schema validator. `--check-paths` also checks that the library files the method names exist, relative to the method file's folder. The default emulates the Linux (net8) build this image packages. `--runtime net48` emulates the Windows build of the same release, which differs only in non-finite numbers such as `NaN` and in path characters it refuses.
+
+For each of the 17 method files in `tests/methods/`, the test suite compares the script with what the release Console (both builds) wrote and decided. Run it with `python3 tests/run_tests.py`.
+
+### Use in a Galaxy tool
+
+The image has no Python, so `validate_method.py` cannot run inside `msdial-console`. A Galaxy wrapper can run it as a separate step with a `python` requirement and pass the method file to the MS-DIAL step only when the exit status is 0 or 1. Exit status 1 can be shown to the user as warnings. Alternatively, the wrapper can read the `method.keys.json` the Console writes beside the method file after the run. That record lists the same five key lists, but only after the job has started.
+
+The schema and the script describe release 5.5.261105 only. MsdialWorkbench is adding a native `MSDIALCUI validate` command in a separate pull request. Once a release ships it, use that command for that release and later ones instead of this script.
+
 ## Build the image
 
 For an optional local build, run this command from the repository root. You can substitute the local tag `msdial-console:5.5.261105-r1` in the `docker run` commands above.

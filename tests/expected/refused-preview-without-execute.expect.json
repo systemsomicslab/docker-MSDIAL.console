@@ -1,0 +1,11 @@
+{
+ "method_file": "refused-preview-without-execute.txt",
+ "exit_code": 2,
+ "findings": [
+  [
+   "refusal",
+   "preview-only-needs-execute",
+   null
+  ]
+ ]
+}

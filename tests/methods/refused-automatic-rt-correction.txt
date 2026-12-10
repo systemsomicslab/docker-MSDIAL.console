@@ -1,0 +1,6 @@
+# Automatic RT correction switched on without alignment, with too few anchors and
+# a user anchor mode but no anchor library. The Console stops at the first refusal.
+Execute automatic RT correction for alignment: True
+Together with alignment: False
+Automatic RT correction anchor mode: user only
+Automatic RT correction minimum anchors: 1

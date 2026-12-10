@@ -1,0 +1,11 @@
+{
+ "method_file": "refused-two-rt-corrections.txt",
+ "exit_code": 2,
+ "findings": [
+  [
+   "refusal",
+   "two-rt-corrections",
+   null
+  ]
+ ]
+}

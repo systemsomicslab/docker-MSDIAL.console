@@ -1,0 +1,21 @@
+{
+ "method_file": "refused-automatic-rt-correction.txt",
+ "exit_code": 2,
+ "findings": [
+  [
+   "refusal",
+   "automatic-rt-correction-needs-alignment",
+   null
+  ],
+  [
+   "refusal",
+   "automatic-rt-correction-settings",
+   null
+  ],
+  [
+   "refusal",
+   "anchor-library-required",
+   null
+  ]
+ ]
+}

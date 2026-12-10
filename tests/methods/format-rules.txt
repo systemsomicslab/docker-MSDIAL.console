@@ -1,0 +1,16 @@
+﻿# Format rules of the 5.5.261105 reader: '=' separator, quotes, aliases, repeats, comments.
+Ion mode = Negative
+MS1 tolerance for centroid: 0.01
+Mass accuracy: 0.005
+Minimum peak height: "500.0"
+Number of threads: 0
+Weighted dot product cutoff for MSP-based annotation: 0.6
+Square root of weighted dot product cutoff for MSP-based annotation: 0.6
+Alignment light: TRUE
+Target omics: Lipidomics # a trailing comment is part of the value
+Ionization ESI
+   # an indented comment line
+TARGET OMICS: Lipidomics
+MSP file path: C:\libraries\public.msp
+Retention time end: NaN
+Searched adduct ions: [M+H]+

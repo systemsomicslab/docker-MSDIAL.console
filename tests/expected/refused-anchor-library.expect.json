@@ -1,0 +1,11 @@
+{
+ "method_file": "refused-anchor-library.txt",
+ "exit_code": 2,
+ "findings": [
+  [
+   "refusal",
+   "anchor-library-required",
+   null
+  ]
+ ]
+}

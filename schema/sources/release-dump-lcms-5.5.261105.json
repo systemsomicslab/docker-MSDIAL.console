@@ -1,0 +1,3282 @@
+{
+ "generator": "tools/dump_release_parameters.ps1",
+ "parameter_type": "CompMs.MsdialLcmsApi.Parameter.MsdialLcmsParameter",
+ "build_display_version": "5.5.261208",
+ "build_commit": "b0305d327c9b77816496c8bcc2bfdb7f259f6b97",
+ "targets": {
+  "MSDataType": {
+   "clr_type": "CompMs.Common.Enum.MSDataType",
+   "nullable": false,
+   "value_kind": "enum",
+   "value": "Centroid",
+   "enum_names": [
+    "Centroid",
+    "Profile"
+   ],
+   "enum_values": [
+    0,
+    1
+   ]
+  },
+  "MS2DataType": {
+   "clr_type": "CompMs.Common.Enum.MSDataType",
+   "nullable": false,
+   "value_kind": "enum",
+   "value": "Centroid",
+   "enum_names": [
+    "Centroid",
+    "Profile"
+   ],
+   "enum_values": [
+    0,
+    1
+   ]
+  },
+  "IonMode": {
+   "clr_type": "CompMs.Common.Enum.IonMode",
+   "nullable": false,
+   "value_kind": "enum",
+   "value": "Positive",
+   "enum_names": [
+    "Positive",
+    "Negative",
+    "Both"
+   ],
+   "enum_values": [
+    0,
+    1,
+    2
+   ]
+  },
+  "TargetOmics": {
+   "clr_type": "CompMs.Common.Enum.TargetOmics",
+   "nullable": false,
+   "value_kind": "enum",
+   "value": "Metabolomics",
+   "enum_names": [
+    "Metabolomics",
+    "Lipidomics",
+    "Proteomics"
+   ],
+   "enum_values": [
+    0,
+    1,
+    2
+   ]
+  },
+  "ProjectParam.AcquisitionType": {
+   "clr_type": "CompMs.Common.Enum.AcquisitionType",
+   "nullable": false,
+   "value_kind": "enum",
+   "value": "None",
+   "enum_names": [
+    "DDA",
+    "SWATH",
+    "AIF",
+    "None"
+   ],
+   "enum_values": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  "ProjectParam.MachineCategory": {
+   "clr_type": "CompMs.Common.Enum.MachineCategory",
+   "nullable": false,
+   "value_kind": "enum",
+   "value": "LCMS",
+   "enum_names": [
+    "GCMS",
+    "LCMS",
+    "IMMS",
+    "LCIMMS",
+    "IFMS",
+    "IIMMS",
+    "IDIMS"
+   ],
+   "enum_values": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ]
+  },
+  "LipidQueryContainer.SolventType": {
+   "clr_type": "CompMs.Common.Enum.SolventType",
+   "nullable": false,
+   "value_kind": "enum",
+   "value": "CH3COONH4",
+   "enum_names": [
+    "CH3COONH4",
+    "HCOONH4",
+    "NH4HCO3"
+   ],
+   "enum_values": [
+    0,
+    1,
+    2
+   ]
+  },
+  "MspFilePath": {
+   "clr_type": "System.String",
+   "nullable": false,
+   "value_kind": "string",
+   "value": ""
+  },
+  "LbmFilePath": {
+   "clr_type": "System.String",
+   "nullable": false,
+   "value_kind": "string",
+   "value": ""
+  },
+  "TextDBFilePath": {
+   "clr_type": "System.String",
+   "nullable": false,
+   "value_kind": "string",
+   "value": ""
+  },
+  "IsotopeTextDBFilePath": {
+   "clr_type": "System.String",
+   "nullable": false,
+   "value_kind": "string",
+   "value": ""
+  },
+  "CompoundListInTargetModePath": {
+   "clr_type": "System.String",
+   "nullable": false,
+   "value_kind": "string",
+   "value": ""
+  },
+  "CompoundListForRtCorrectionPath": {
+   "clr_type": "System.String",
+   "nullable": false,
+   "value_kind": "string",
+   "value": ""
+  },
+  "ReferenceFileParam.RtCorrectionPeakSelectionFilePath": {
+   "clr_type": "System.String",
+   "nullable": false,
+   "value_kind": "string",
+   "value": ""
+  },
+  "IsLabPrivateVersionTada": {
+   "clr_type": "System.Boolean",
+   "nullable": false,
+   "value_kind": "bool",
+   "value": "False"
+  },
+  "IsLabPrivate": {
+   "clr_type": "System.Boolean",
+   "nullable": false,
+   "value_kind": "bool",
+   "value": "False"
+  },
+  "RetentionTimeBegin": {
+   "clr_type": "System.Single",
+   "nullable": false,
+   "value_kind": "float",
+   "value": "0"
+  },
+  "RetentionTimeEnd": {
+   "clr_type": "System.Single",
+   "nullable": false,
+   "value_kind": "float",
+   "value": "100"
+  },
+  "MassRangeBegin": {
+   "clr_type": "System.Single",
+   "nullable": false,
+   "value_kind": "float",
+   "value": "0"
+  },
+  "MassRangeEnd": {
+   "clr_type": "System.Single",
+   "nullable": false,
+   "value_kind": "float",
+   "value": "2000"
+  },
+  "Ms2MassRangeBegin": {
+   "clr_type": "System.Single",
+   "nullable": false,
+   "value_kind": "float",
+   "value": "0"
+  },
+  "Ms2MassRangeEnd": {
+   "clr_type": "System.Single",
+   "nullable": false,
+   "value_kind": "float",
+   "value": "2000"
+  },
+  "AccuracyType": {
+   "clr_type": "CompMs.Common.Enum.AccuracyType",
+   "nullable": false,
+   "value_kind": "enum",
+   "value": "IsAccurate",
+   "enum_names": [
+    "IsNominal",
+    "IsAccurate"
+   ],
+   "enum_values": [
+    0,
+    1
+   ]
+  },
+  "CentroidMs1Tolerance": {
+   "clr_type": "System.Single",
+   "nullable": false,
+   "value_kind": "float",
+   "value": "0.01"
+  },
+  "CentroidMs2Tolerance": {
+   "clr_type": "System.Single",
+   "nullable": false,
+   "value_kind": "float",
+   "value": "0.025"
+  },
+  "SmoothingMethod": {
+   "clr_type": "CompMs.Common.Enum.SmoothingMethod",
+   "nullable": false,
+   "value_kind": "enum",
+   "value": "LinearWeightedMovingAverage",
+   "enum_names": [
+    "SimpleMovingAverage",
+    "LinearWeightedMovingAverage",
+    "SavitzkyGolayFilter",
+    "BinomialFilter",
+    "LowessFilter",
+    "LoessFilter",
+    "TimeBasedLinearWeightedMovingAverage"
+   ],
+   "enum_values": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ]
+  },
+  "SmoothingLevel": {
+   "clr_type": "System.Int32",
+   "nullable": false,
+   "value_kind": "int",
+   "value": "3"
+  },
+  "AveragePeakWidth": {
+   "clr_type": "System.Single",
+   "nullable": false,
+   "value_kind": "float",
+   "value": "30"
+  },
+  "MinimumDatapoints": {
+   "clr_type": "System.Double",
+   "nullable": false,
+   "value_kind": "double",
+   "value": "5"
+  },
+  "MinimumAmplitude": {
+   "clr_type": "System.Double",
+   "nullable": false,
+   "value_kind": "double",
+   "value": "1000"
+  },
+  "MassSliceWidth": {
+   "clr_type": "System.Single",
+   "nullable": false,
+   "value_kind": "float",
+   "value": "0.1"
+  },
+  "MaxChargeNumber": {
+   "clr_type": "System.Int32",
+   "nullable": false,
+   "value_kind": "int",
+   "value": "2"
+  },
+  "SearchedAdductIons": {
+   "clr_type": "System.Collections.Generic.List`1[[CompMs.Common.DataObj.Property.AdductIon, Common, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+   "nullable": false,
+   "value_kind": "collection",
+   "value": "0"
+  },
+  "SigmaWindowValue": {
+   "clr_type": "System.Single",
+   "nullable": false,
+   "value_kind": "float",
+   "value": "0.5"
+  },
+  "ChromDecBaseParam.AmplitudeCutoff": {
+   "clr_type": "System.Single",
+   "nullable": false,
+   "value_kind": "float",
+   "value": "0"
+  },
+  "ChromDecBaseParam.RelativeAmplitudeCutoff": {
+   "clr_type": "System.Single",
+   "nullable": false,
+   "value_kind": "float",
+   "value": "0"
+  },
+  "KeptIsotopeRange": {
+   "clr_type": "System.Single",
+   "nullable": false,
+   "value_kind": "float",
+   "value": "5"
+  },
+  "RemoveAfterPrecursor": {
+   "clr_type": "System.Boolean",
+   "nullable": false,
+   "value_kind": "bool",
+   "value": "True"
+  },
+  "KeepOriginalPrecursorIsotopes": {
+   "clr_type": "System.Boolean",
+   "nullable": false,
+   "value_kind": "bool",
+   "value": "False"
+  },
+  "TargetCE": {
+   "clr_type": "System.Double",
+   "nullable": false,
+   "value_kind": "double",
+   "value": "0"
+  },
+  "MspSearchParam.RtTolerance": {
+   "clr_type": "System.Single",
+   "nullable": false,
+   "value_kind": "float",
+   "value": "100"
+  },
+  "MspSearchParam.RiTolerance": {
+   "clr_type": "System.Single",
+   "nullable": false,
+   "value_kind": "float",
+   "value": "100"
+  },
+  "MspSearchParam.CcsTolerance": {
+   "clr_type": "System.Single",
+   "nullable": false,
+   "value_kind": "float",
+   "value": "20"
+  },
+  "MspSearchParam.MassRangeBegin": {
+   "clr_type": "System.Single",
+   "nullable": false,
+   "value_kind": "float",
+   "value": "0"
+  },
+  "MspSearchParam.MassRangeEnd": {
+   "clr_type": "System.Single",
+   "nullable": false,
+   "value_kind": "float",
+   "value": "2000"
+  },
+  "MspSearchParam.RelativeAmpCutoff": {
+   "clr_type": "System.Single",
+   "nullable": false,
+   "value_kind": "float",
+   "value": "0"
+  },
+  "MspSearchParam.AbsoluteAmpCutoff": {
+   "clr_type": "System.Single",
+   "nullable": false,
+   "value_kind": "float",
+   "value": "0"
+  },
+  "MspSearchParam.SquaredWeightedDotProductCutOff": {
+   "clr_type": "System.Single",
+   "nullable": false,
+   "value_kind": "float",
+   "value": "0.36"
+  },
+  "MspSearchParam.SquaredSimpleDotProductCutOff": {
+   "clr_type": "System.Single",
+   "nullable": false,
+   "value_kind": "float",
+   "value": "0.36"
+  },
+  "MspSearchParam.SquaredReverseDotProductCutOff": {
+   "clr_type": "System.Single",
+   "nullable": false,
+   "value_kind": "float",
+   "value": "0.640000045"
+  },
+  "MspSearchParam.WeightedDotProductCutOff": {
+   "clr_type": "System.Single",
+   "nullable": false,
+   "value_kind": "float",
+   "value": "0.6"
+  },
+  "MspSearchParam.SimpleDotProductCutOff": {
+   "clr_type": "System.Single",
+   "nullable": false,
+   "value_kind": "float",
+   "value": "0.6"
+  },
+  "MspSearchParam.ReverseDotProductCutOff": {
+   "clr_type": "System.Single",
+   "nullable": false,
+   "value_kind": "float",
+   "value": "0.8"
+  },
+  "MspSearchParam.MatchedPeaksPercentageCutOff": {
+   "clr_type": "System.Single",
+   "nullable": false,
+   "value_kind": "float",
+   "value": "0.25"
+  },
+  "MspSearchParam.MinimumSpectrumMatch": {
+   "clr_type": "System.Single",
+   "nullable": false,
+   "value_kind": "float",
+   "value": "3"
+  },
+  "MspSearchParam.TotalScoreCutoff": {
+   "clr_type": "System.Single",
+   "nullable": false,
+   "value_kind": "float",
+   "value": "0.8"
+  },
+  "MspSearchParam.Ms1Tolerance": {
+   "clr_type": "System.Single",
+   "nullable": false,
+   "value_kind": "float",
+   "value": "0.01"
+  },
+  "MspSearchParam.Ms2Tolerance": {
+   "clr_type": "System.Single",
+   "nullable": false,
+   "value_kind": "float",
+   "value": "0.025"
+  },
+  "MspSearchParam.IsUseTimeForAnnotationScoring": {
+   "clr_type": "System.Boolean",
+   "nullable": false,
+   "value_kind": "bool",
+   "value": "False"
+  },
+  "MspSearchParam.IsUseTimeForAnnotationFiltering": {
+   "clr_type": "System.Boolean",
+   "nullable": false,
+   "value_kind": "bool",
+   "value": "False"
+  },
+  "MspSearchParam.IsUseCcsForAnnotationScoring": {
+   "clr_type": "System.Boolean",
+   "nullable": false,
+   "value_kind": "bool",
+   "value": "False"
+  },
+  "MspSearchParam.IsUseCcsForAnnotationFiltering": {
+   "clr_type": "System.Boolean",
+   "nullable": false,
+   "value_kind": "bool",
+   "value": "False"
+  },
+  "OnlyReportTopHitInMspSearch": {
+   "clr_type": "System.Boolean",
+   "nullable": false,
+   "value_kind": "bool",
+   "value": "False"
+  },
+  "IsIdentificationOnlyPerformedForAlignmentFile": {
+   "clr_type": "System.Boolean",
+   "nullable": false,
+   "value_kind": "bool",
+   "value": "False"
+  },
+  "LbmSearchParam.RtTolerance": {
+   "clr_type": "System.Single",
+   "nullable": false,
+   "value_kind": "float",
+   "value": "100"
+  },
+  "LbmSearchParam.RiTolerance": {
+   "clr_type": "System.Single",
+   "nullable": false,
+   "value_kind": "float",
+   "value": "100"
+  },
+  "LbmSearchParam.CcsTolerance": {
+   "clr_type": "System.Single",
+   "nullable": false,
+   "value_kind": "float",
+   "value": "20"
+  },
+  "LbmSearchParam.MassRangeBegin": {
+   "clr_type": "System.Single",
+   "nullable": false,
+   "value_kind": "float",
+   "value": "0"
+  },
+  "LbmSearchParam.MassRangeEnd": {
+   "clr_type": "System.Single",
+   "nullable": false,
+   "value_kind": "float",
+   "value": "2000"
+  },
+  "LbmSearchParam.RelativeAmpCutoff": {
+   "clr_type": "System.Single",
+   "nullable": false,
+   "value_kind": "float",
+   "value": "0"
+  },
+  "LbmSearchParam.AbsoluteAmpCutoff": {
+   "clr_type": "System.Single",
+   "nullable": false,
+   "value_kind": "float",
+   "value": "0"
+  },
+  "LbmSearchParam.SquaredWeightedDotProductCutOff": {
+   "clr_type": "System.Single",
+   "nullable": false,
+   "value_kind": "float",
+   "value": "0.36"
+  },
+  "LbmSearchParam.SquaredSimpleDotProductCutOff": {
+   "clr_type": "System.Single",
+   "nullable": false,
+   "value_kind": "float",
+   "value": "0.36"
+  },
+  "LbmSearchParam.SquaredReverseDotProductCutOff": {
+   "clr_type": "System.Single",
+   "nullable": false,
+   "value_kind": "float",
+   "value": "0.640000045"
+  },
+  "LbmSearchParam.WeightedDotProductCutOff": {
+   "clr_type": "System.Single",
+   "nullable": false,
+   "value_kind": "float",
+   "value": "0.6"
+  },
+  "LbmSearchParam.SimpleDotProductCutOff": {
+   "clr_type": "System.Single",
+   "nullable": false,
+   "value_kind": "float",
+   "value": "0.6"
+  },
+  "LbmSearchParam.ReverseDotProductCutOff": {
+   "clr_type": "System.Single",
+   "nullable": false,
+   "value_kind": "float",
+   "value": "0.8"
+  },
+  "LbmSearchParam.MatchedPeaksPercentageCutOff": {
+   "clr_type": "System.Single",
+   "nullable": false,
+   "value_kind": "float",
+   "value": "0.25"
+  },
+  "LbmSearchParam.MinimumSpectrumMatch": {
+   "clr_type": "System.Single",
+   "nullable": false,
+   "value_kind": "float",
+   "value": "3"
+  },
+  "LbmSearchParam.TotalScoreCutoff": {
+   "clr_type": "System.Single",
+   "nullable": false,
+   "value_kind": "float",
+   "value": "0.8"
+  },
+  "LbmSearchParam.Ms1Tolerance": {
+   "clr_type": "System.Single",
+   "nullable": false,
+   "value_kind": "float",
+   "value": "0.01"
+  },
+  "LbmSearchParam.Ms2Tolerance": {
+   "clr_type": "System.Single",
+   "nullable": false,
+   "value_kind": "float",
+   "value": "0.025"
+  },
+  "LbmSearchParam.IsUseTimeForAnnotationScoring": {
+   "clr_type": "System.Boolean",
+   "nullable": false,
+   "value_kind": "bool",
+   "value": "False"
+  },
+  "LbmSearchParam.IsUseTimeForAnnotationFiltering": {
+   "clr_type": "System.Boolean",
+   "nullable": false,
+   "value_kind": "bool",
+   "value": "False"
+  },
+  "LbmSearchParam.IsUseCcsForAnnotationScoring": {
+   "clr_type": "System.Boolean",
+   "nullable": false,
+   "value_kind": "bool",
+   "value": "False"
+  },
+  "LbmSearchParam.IsUseCcsForAnnotationFiltering": {
+   "clr_type": "System.Boolean",
+   "nullable": false,
+   "value_kind": "bool",
+   "value": "False"
+  },
+  "TextDbSearchParam.RtTolerance": {
+   "clr_type": "System.Single",
+   "nullable": false,
+   "value_kind": "float",
+   "value": "0.1"
+  },
+  "TextDbSearchParam.RiTolerance": {
+   "clr_type": "System.Single",
+   "nullable": false,
+   "value_kind": "float",
+   "value": "100"
+  },
+  "TextDbSearchParam.CcsTolerance": {
+   "clr_type": "System.Single",
+   "nullable": false,
+   "value_kind": "float",
+   "value": "20"
+  },
+  "TextDbSearchParam.TotalScoreCutoff": {
+   "clr_type": "System.Single",
+   "nullable": false,
+   "value_kind": "float",
+   "value": "0.85"
+  },
+  "TextDbSearchParam.Ms1Tolerance": {
+   "clr_type": "System.Single",
+   "nullable": false,
+   "value_kind": "float",
+   "value": "0.01"
+  },
+  "TextDbSearchParam.IsUseTimeForAnnotationScoring": {
+   "clr_type": "System.Boolean",
+   "nullable": false,
+   "value_kind": "bool",
+   "value": "False"
+  },
+  "TextDbSearchParam.IsUseTimeForAnnotationFiltering": {
+   "clr_type": "System.Boolean",
+   "nullable": false,
+   "value_kind": "bool",
+   "value": "False"
+  },
+  "TextDbSearchParam.IsUseCcsForAnnotationScoring": {
+   "clr_type": "System.Boolean",
+   "nullable": false,
+   "value_kind": "bool",
+   "value": "False"
+  },
+  "TextDbSearchParam.IsUseCcsForAnnotationFiltering": {
+   "clr_type": "System.Boolean",
+   "nullable": false,
+   "value_kind": "bool",
+   "value": "False"
+  },
+  "OnlyReportTopHitInTextDBSearch": {
+   "clr_type": "System.Boolean",
+   "nullable": false,
+   "value_kind": "bool",
+   "value": "False"
+  },
+  "AlignmentReferenceFileID": {
+   "clr_type": "System.Int32",
+   "nullable": false,
+   "value_kind": "int",
+   "value": "0"
+  },
+  "RetentionTimeAlignmentTolerance": {
+   "clr_type": "System.Single",
+   "nullable": false,
+   "value_kind": "float",
+   "value": "0.1"
+  },
+  "RetentionTimeAlignmentFactor": {
+   "clr_type": "System.Single",
+   "nullable": false,
+   "value_kind": "float",
+   "value": "0.5"
+  },
+  "SpectrumSimilarityAlignmentTolerance": {
+   "clr_type": "System.Single",
+   "nullable": false,
+   "value_kind": "float",
+   "value": "0.8"
+  },
+  "SpectrumSimilarityAlignmentFactor": {
+   "clr_type": "System.Single",
+   "nullable": false,
+   "value_kind": "float",
+   "value": "0.5"
+  },
+  "Ms1AlignmentTolerance": {
+   "clr_type": "System.Single",
+   "nullable": false,
+   "value_kind": "float",
+   "value": "0.015"
+  },
+  "Ms1AlignmentFactor": {
+   "clr_type": "System.Single",
+   "nullable": false,
+   "value_kind": "float",
+   "value": "0.5"
+  },
+  "IsForceInsertForGapFilling": {
+   "clr_type": "System.Boolean",
+   "nullable": false,
+   "value_kind": "bool",
+   "value": "True"
+  },
+  "TogetherWithAlignment": {
+   "clr_type": "System.Boolean",
+   "nullable": false,
+   "value_kind": "bool",
+   "value": "True"
+  },
+  "AlignmentBaseParam.AutomaticRtCorrection.Execute": {
+   "clr_type": "System.Boolean",
+   "nullable": false,
+   "value_kind": "bool",
+   "value": "False"
+  },
+  "AlignmentBaseParam.AutomaticRtCorrection.ReferenceFileId": {
+   "clr_type": "System.Int32",
+   "nullable": false,
+   "value_kind": "int",
+   "value": "-1"
+  },
+  "AlignmentBaseParam.AutomaticRtCorrection.RtBinWidth": {
+   "clr_type": "System.Single",
+   "nullable": false,
+   "value_kind": "float",
+   "value": "0.5"
+  },
+  "AlignmentBaseParam.AutomaticRtCorrection.MatchRtTolerance": {
+   "clr_type": "System.Single",
+   "nullable": false,
+   "value_kind": "float",
+   "value": "0.5"
+  },
+  "AlignmentBaseParam.AutomaticRtCorrection.MinimumAnchorCount": {
+   "clr_type": "System.Int32",
+   "nullable": false,
+   "value_kind": "int",
+   "value": "3"
+  },
+  "AlignmentBaseParam.AutomaticRtCorrection.MaximumAnchorCount": {
+   "clr_type": "System.Int32",
+   "nullable": false,
+   "value_kind": "int",
+   "value": "6"
+  },
+  "AlignmentBaseParam.AutomaticRtCorrection.MinimumSampleCoverage": {
+   "clr_type": "System.Single",
+   "nullable": false,
+   "value_kind": "float",
+   "value": "0.5"
+  },
+  "AlignmentBaseParam.AutomaticRtCorrection.IntensityQuantile": {
+   "clr_type": "System.Single",
+   "nullable": false,
+   "value_kind": "float",
+   "value": "0.75"
+  },
+  "AlignmentBaseParam.AutomaticRtCorrection.MaximumPeakWidthQuantile": {
+   "clr_type": "System.Single",
+   "nullable": false,
+   "value_kind": "float",
+   "value": "0.5"
+  },
+  "AlignmentBaseParam.AutomaticRtCorrection.MinimumSignalToNoise": {
+   "clr_type": "System.Single",
+   "nullable": false,
+   "value_kind": "float",
+   "value": "3"
+  },
+  "AlignmentBaseParam.AutomaticRtCorrection.MinimumGaussianSimilarity": {
+   "clr_type": "System.Single",
+   "nullable": false,
+   "value_kind": "float",
+   "value": "0"
+  },
+  "AlignmentBaseParam.AutomaticRtCorrection.MinimumIdealSlope": {
+   "clr_type": "System.Single",
+   "nullable": false,
+   "value_kind": "float",
+   "value": "0"
+  },
+  "AlignmentBaseParam.AutomaticRtCorrection.OutlierMadThreshold": {
+   "clr_type": "System.Single",
+   "nullable": false,
+   "value_kind": "float",
+   "value": "3.5"
+  },
+  "AlignmentBaseParam.AutomaticRtCorrection.ReferenceCentralityWeight": {
+   "clr_type": "System.Single",
+   "nullable": false,
+   "value_kind": "float",
+   "value": "0.35"
+  },
+  "AlignmentBaseParam.AutomaticRtCorrection.InterpolateBlankByAnalyticalOrder": {
+   "clr_type": "System.Boolean",
+   "nullable": false,
+   "value_kind": "bool",
+   "value": "True"
+  },
+  "AlignmentBaseParam.AutomaticRtCorrection.LocalSupportRtWindow": {
+   "clr_type": "System.Single",
+   "nullable": false,
+   "value_kind": "float",
+   "value": "1.5"
+  },
+  "AlignmentBaseParam.AutomaticRtCorrection.AnchorMode": {
+   "clr_type": "CompMs.MsdialCore.Parameter.AutomaticRtCorrectionAnchorMode",
+   "nullable": false,
+   "value_kind": "enum",
+   "value": "Automatic",
+   "enum_names": [
+    "Automatic",
+    "UserOnly",
+    "Hybrid"
+   ],
+   "enum_values": [
+    0,
+    1,
+    2
+   ]
+  },
+  "AlignmentBaseParam.AutomaticRtCorrection.AnchorLibraryFilePath": {
+   "clr_type": "System.String",
+   "nullable": false,
+   "value_kind": "string",
+   "value": ""
+  },
+  "AlignmentBaseParam.AutomaticRtCorrection.AnchorPeakSelectionMode": {
+   "clr_type": "CompMs.MsdialCore.DataObj.RetentionTimeCorrectionPeakSelectionMode",
+   "nullable": false,
+   "value_kind": "enum",
+   "value": "HighestIntensity",
+   "enum_names": [
+    "HighestIntensity",
+    "ClosestToReferenceRt",
+    "Weighted"
+   ],
+   "enum_values": [
+    0,
+    1,
+    2
+   ]
+  },
+  "AlignmentBaseParam.AutomaticRtCorrection.AnchorPeakSelectionRtWeight": {
+   "clr_type": "System.Single",
+   "nullable": false,
+   "value_kind": "float",
+   "value": "0.5"
+  },
+  "PeakCountFilter": {
+   "clr_type": "System.Single",
+   "nullable": false,
+   "value_kind": "float",
+   "value": "0"
+  },
+  "NPercentDetectedInOneGroup": {
+   "clr_type": "System.Single",
+   "nullable": false,
+   "value_kind": "float",
+   "value": "0"
+  },
+  "IsRemoveFeatureBasedOnBlankPeakHeightFoldChange": {
+   "clr_type": "System.Boolean",
+   "nullable": false,
+   "value_kind": "bool",
+   "value": "False"
+  },
+  "BlankFiltering": {
+   "clr_type": "CompMs.Common.Enum.BlankFiltering",
+   "nullable": false,
+   "value_kind": "enum",
+   "value": "SampleMaxOverBlankAve",
+   "enum_names": [
+    "SampleMaxOverBlankAve",
+    "SampleAveOverBlankAve"
+   ],
+   "enum_values": [
+    0,
+    1
+   ]
+  },
+  "FoldChangeForBlankFiltering": {
+   "clr_type": "System.Single",
+   "nullable": false,
+   "value_kind": "float",
+   "value": "5"
+  },
+  "IsKeepRefMatchedMetaboliteFeatures": {
+   "clr_type": "System.Boolean",
+   "nullable": false,
+   "value_kind": "bool",
+   "value": "True"
+  },
+  "IsKeepSuggestedMetaboliteFeatures": {
+   "clr_type": "System.Boolean",
+   "nullable": false,
+   "value_kind": "bool",
+   "value": "False"
+  },
+  "IsKeepRemovableFeaturesAndAssignedTagForChecking": {
+   "clr_type": "System.Boolean",
+   "nullable": false,
+   "value_kind": "bool",
+   "value": "True"
+  },
+  "IsReplaceTrueZeroValuesWithHalfOfMinimumPeakHeightOverAllSamples": {
+   "clr_type": "System.Boolean",
+   "nullable": false,
+   "value_kind": "bool",
+   "value": "False"
+  },
+  "RetentionTimeCorrectionCommon.RetentionTimeCorrectionParam.ExcuteRtCorrection": {
+   "clr_type": "System.Boolean",
+   "nullable": false,
+   "value_kind": "bool",
+   "value": "False"
+  },
+  "RetentionTimeCorrectionCommon.RetentionTimeCorrectionParam.doSmoothing": {
+   "clr_type": "System.Boolean",
+   "nullable": false,
+   "value_kind": "bool",
+   "value": "False"
+  },
+  "RetentionTimeCorrectionCommon.RetentionTimeCorrectionParam.UserSettingIntercept": {
+   "clr_type": "System.Double",
+   "nullable": false,
+   "value_kind": "double",
+   "value": "0"
+  },
+  "RetentionTimeCorrectionCommon.RetentionTimeCorrectionParam.RtDiffCalcMethod": {
+   "clr_type": "CompMs.MsdialCore.DataObj.RtDiffCalcMethod",
+   "nullable": false,
+   "value_kind": "enum",
+   "value": "SampleMinusSampleAverage",
+   "enum_names": [
+    "SampleMinusSampleAverage",
+    "SampleMinusReference"
+   ],
+   "enum_values": [
+    0,
+    1
+   ]
+  },
+  "RetentionTimeCorrectionCommon.RetentionTimeCorrectionParam.InterpolationMethod": {
+   "clr_type": "CompMs.MsdialCore.DataObj.InterpolationMethod",
+   "nullable": false,
+   "value_kind": "enum",
+   "value": "Linear",
+   "enum_names": [
+    "Linear"
+   ],
+   "enum_values": [
+    0
+   ]
+  },
+  "RetentionTimeCorrectionCommon.RetentionTimeCorrectionParam.ExtrapolationMethodBegin": {
+   "clr_type": "CompMs.MsdialCore.DataObj.ExtrapolationMethodBegin",
+   "nullable": false,
+   "value_kind": "enum",
+   "value": "UserSetting",
+   "enum_names": [
+    "UserSetting",
+    "FirstPoint",
+    "LinearExtrapolation"
+   ],
+   "enum_values": [
+    0,
+    1,
+    2
+   ]
+  },
+  "RetentionTimeCorrectionCommon.RetentionTimeCorrectionParam.ExtrapolationMethodEnd": {
+   "clr_type": "CompMs.MsdialCore.DataObj.ExtrapolationMethodEnd",
+   "nullable": false,
+   "value_kind": "enum",
+   "value": "LastPoint",
+   "enum_names": [
+    "LastPoint",
+    "LinearExtrapolation"
+   ],
+   "enum_values": [
+    0,
+    1
+   ]
+  },
+  "RetentionTimeCorrectionCommon.RetentionTimeCorrectionParam.PeakSelectionMode": {
+   "clr_type": "CompMs.MsdialCore.DataObj.RetentionTimeCorrectionPeakSelectionMode",
+   "nullable": false,
+   "value_kind": "enum",
+   "value": "HighestIntensity",
+   "enum_names": [
+    "HighestIntensity",
+    "ClosestToReferenceRt",
+    "Weighted"
+   ],
+   "enum_values": [
+    0,
+    1,
+    2
+   ]
+  },
+  "RetentionTimeCorrectionCommon.RetentionTimeCorrectionParam.PeakSelectionRtWeight": {
+   "clr_type": "System.Double",
+   "nullable": false,
+   "value_kind": "double",
+   "value": "0.5"
+  },
+  "TrackingIsotopeLabels": {
+   "clr_type": "System.Boolean",
+   "nullable": false,
+   "value_kind": "bool",
+   "value": "False"
+  },
+  "SetFullyLabeledReferenceFile": {
+   "clr_type": "System.Boolean",
+   "nullable": false,
+   "value_kind": "bool",
+   "value": "False"
+  },
+  "NonLabeledReferenceID": {
+   "clr_type": "System.Int32",
+   "nullable": false,
+   "value_kind": "int",
+   "value": "0"
+  },
+  "FullyLabeledReferenceID": {
+   "clr_type": "System.Int32",
+   "nullable": false,
+   "value_kind": "int",
+   "value": "0"
+  },
+  "NumThreads": {
+   "clr_type": "System.Int32",
+   "nullable": false,
+   "value_kind": "int",
+   "value": "2"
+  },
+  "IsotopeTrackingDictionary.SelectedID": {
+   "clr_type": "System.Int32",
+   "nullable": false,
+   "value_kind": "int",
+   "value": "0"
+  },
+  "CorrDecParam.CanExcute": {
+   "clr_type": "System.Boolean",
+   "nullable": false,
+   "value_kind": "bool",
+   "value": "True"
+  },
+  "CorrDecParam.MS2Tolerance": {
+   "clr_type": "System.Single",
+   "nullable": false,
+   "value_kind": "float",
+   "value": "0.01"
+  },
+  "CorrDecParam.MinMS2Intensity": {
+   "clr_type": "System.Int32",
+   "nullable": false,
+   "value_kind": "int",
+   "value": "1000"
+  },
+  "CorrDecParam.MinNumberOfSample": {
+   "clr_type": "System.Int32",
+   "nullable": false,
+   "value_kind": "int",
+   "value": "3"
+  },
+  "CorrDecParam.MinCorr_MS1": {
+   "clr_type": "System.Single",
+   "nullable": false,
+   "value_kind": "float",
+   "value": "0.9"
+  },
+  "CorrDecParam.MinCorr_MS2": {
+   "clr_type": "System.Single",
+   "nullable": false,
+   "value_kind": "float",
+   "value": "0.7"
+  },
+  "CorrDecParam.CorrDiff_MS1": {
+   "clr_type": "System.Single",
+   "nullable": false,
+   "value_kind": "float",
+   "value": "0.2"
+  },
+  "CorrDecParam.CorrDiff_MS2": {
+   "clr_type": "System.Single",
+   "nullable": false,
+   "value_kind": "float",
+   "value": "0.1"
+  },
+  "CorrDecParam.MinDetectedPercentToVisualize": {
+   "clr_type": "System.Single",
+   "nullable": false,
+   "value_kind": "float",
+   "value": "0.5"
+  },
+  "CorrDecParam.MinMS2RelativeIntensity": {
+   "clr_type": "System.Single",
+   "nullable": false,
+   "value_kind": "float",
+   "value": "2"
+  },
+  "CorrDecParam.CorrDecRemoveAfterPrecursor": {
+   "clr_type": "System.Boolean",
+   "nullable": false,
+   "value_kind": "bool",
+   "value": "True"
+  },
+  "ExcludedMassList": {
+   "clr_type": "System.Collections.Generic.List`1[[CompMs.Common.Query.MzSearchQuery, Common, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+   "nullable": false,
+   "value_kind": "collection",
+   "value": "0"
+  },
+  "LipidRtCheckParam.IsEnabled": {
+   "clr_type": "System.Boolean",
+   "nullable": true,
+   "value_kind": "null",
+   "value": null
+  },
+  "LipidRtCheckParam.OperatingPoint": {
+   "clr_type": "CompMs.MsdialCore.Parameter.LipidRtOperatingPoint",
+   "nullable": false,
+   "value_kind": "enum",
+   "value": "HighPrecision",
+   "enum_names": [
+    "Strict",
+    "HighPrecision",
+    "Mid",
+    "Balanced"
+   ],
+   "enum_values": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  "LipidRtCheckParam.Chromatography": {
+   "clr_type": "CompMs.MsdialCore.Parameter.LipidRtChromatography",
+   "nullable": false,
+   "value_kind": "enum",
+   "value": "Auto",
+   "enum_names": [
+    "Auto",
+    "ReversedPhase",
+    "Other"
+   ],
+   "enum_values": [
+    0,
+    1,
+    2
+   ]
+  },
+  "LipidRtCheckParam.PlausibilityProfile": {
+   "clr_type": "CompMs.MsdialCore.Parameter.LipidRtPlausibilityProfileKind",
+   "nullable": false,
+   "value_kind": "enum",
+   "value": "None",
+   "enum_names": [
+    "None",
+    "Mammalian"
+   ],
+   "enum_values": [
+    0,
+    1
+   ]
+  },
+  "LipidRtCheckParam.ClassLevelPolicy": {
+   "clr_type": "CompMs.MsdialCore.Parameter.LipidRtClassLevelPolicy",
+   "nullable": false,
+   "value_kind": "enum",
+   "value": "Corroborated",
+   "enum_names": [
+    "Consistent",
+    "Corroborated",
+    "Never"
+   ],
+   "enum_values": [
+    0,
+    1,
+    2
+   ]
+  },
+  "LipidRtCheckParam.MinorDuplicatePolicy": {
+   "clr_type": "CompMs.MsdialCore.Parameter.LipidRtMinorDuplicatePolicy",
+   "nullable": false,
+   "value_kind": "enum",
+   "value": "Allow",
+   "enum_names": [
+    "Allow",
+    "Block"
+   ],
+   "enum_values": [
+    0,
+    1
+   ]
+  },
+  "LipidRtCheckParam.SecondaryOnlyPolicy": {
+   "clr_type": "CompMs.MsdialCore.Parameter.LipidRtSecondaryOnlyPolicy",
+   "nullable": false,
+   "value_kind": "enum",
+   "value": "Evaluate",
+   "enum_names": [
+    "Evaluate",
+    "Block"
+   ],
+   "enum_values": [
+    0,
+    1
+   ]
+  }
+ },
+ "lbm_class_names": [
+  "Undefined",
+  "Others",
+  "Unknown",
+  "SPLASH",
+  "FA",
+  "FAHFA",
+  "OxFA",
+  "CAR",
+  "NAE",
+  "NAGly",
+  "NAGlySer",
+  "NAOrn",
+  "PA",
+  "PC",
+  "PE",
+  "PG",
+  "PI",
+  "PS",
+  "BMP",
+  "HBMP",
+  "EtherPC",
+  "EtherPE",
+  "EtherPI",
+  "EtherPS",
+  "EtherPG",
+  "OxPA",
+  "OxPC",
+  "OxPS",
+  "OxPE",
+  "OxPG",
+  "OxPI",
+  "EtherOxPC",
+  "EtherOxPE",
+  "LPC",
+  "LPE",
+  "LPA",
+  "LPS",
+  "LPI",
+  "LPG",
+  "PMeOH",
+  "PEtOH",
+  "PBtOH",
+  "EtherLPC",
+  "EtherLPE",
+  "EtherLPG",
+  "EtherLPS",
+  "EtherLPI",
+  "LNAPE",
+  "LNAPS",
+  "MLCL",
+  "DLCL",
+  "CL",
+  "MG",
+  "DG",
+  "TG",
+  "MGDG",
+  "DGDG",
+  "SQDG",
+  "DGTS",
+  "DGGA",
+  "ADGGA",
+  "LDGTS",
+  "LDGCC",
+  "DGCC",
+  "EtherMGDG",
+  "EtherDGDG",
+  "EtherTG",
+  "EtherDG",
+  "EtherSMGDG",
+  "SMGDG",
+  "Sph",
+  "DHSph",
+  "PhytoSph",
+  "SM",
+  "CerP",
+  "Cer_ADS",
+  "Cer_AS",
+  "Cer_BDS",
+  "Cer_BS",
+  "Cer_OS",
+  "Cer_EODS",
+  "Cer_EOS",
+  "Cer_NDS",
+  "Cer_NS",
+  "Cer_NP",
+  "Cer_AP",
+  "Cer_EBDS",
+  "Cer_HS",
+  "Cer_HDS",
+  "Cer_NDOS",
+  "HexCer_NS",
+  "HexCer_NDS",
+  "HexCer_AP",
+  "HexCer_HS",
+  "HexCer_HDS",
+  "HexCer_EOS",
+  "Hex2Cer",
+  "Hex3Cer",
+  "SHexCer",
+  "GM3",
+  "AHexCer",
+  "ASM",
+  "PE_Cer",
+  "PI_Cer",
+  "SL",
+  "Ac2PIM1",
+  "Ac2PIM2",
+  "Ac3PIM2",
+  "Ac4PIM2",
+  "LipidA",
+  "Vitamin_E",
+  "Vitamin_D",
+  "CoQ",
+  "CE",
+  "DCAE",
+  "GDCAE",
+  "GLCAE",
+  "TDCAE",
+  "TLCAE",
+  "BileAcid",
+  "VAE",
+  "BRSE",
+  "CASE",
+  "SISE",
+  "STSE",
+  "AHexBRS",
+  "AHexCAS",
+  "AHexCS",
+  "AHexSIS",
+  "AHexSTS",
+  "SPE",
+  "SHex",
+  "SPEHex",
+  "SPGHex",
+  "CSLPHex",
+  "BRSLPHex",
+  "CASLPHex",
+  "SISLPHex",
+  "STSLPHex",
+  "CSPHex",
+  "BRSPHex",
+  "CASPHex",
+  "SISPHex",
+  "STSPHex",
+  "SSulfate",
+  "BAHex",
+  "BASulfate",
+  "LCAE",
+  "KLCAE",
+  "KDCAE",
+  "MMPE",
+  "DMPE",
+  "MIPC",
+  "EGSE",
+  "DEGSE",
+  "DSMSE",
+  "OxTG",
+  "TG_EST",
+  "GPNAE",
+  "DGMG",
+  "MGMG",
+  "GD1a",
+  "GD1b",
+  "GD2",
+  "GD3",
+  "GM1",
+  "GQ1b",
+  "GT1b",
+  "NGcGM3",
+  "ST",
+  "DGTA",
+  "LDGTA",
+  "NATau",
+  "NAPhe",
+  "PT",
+  "DMEDFAHFA",
+  "DMEDFA",
+  "DMEDOxFA",
+  "CE_d7",
+  "Cer_NS_d7",
+  "PC_d5",
+  "PE_d5",
+  "PG_d5",
+  "PS_d5",
+  "PI_d5",
+  "SM_d9",
+  "TG_d5",
+  "DG_d5",
+  "LPC_d5",
+  "LPE_d5",
+  "LPG_d5",
+  "LPS_d5",
+  "LPI_d5",
+  "NATryA",
+  "NA5HT",
+  "WE",
+  "BisMeLPA",
+  "NALeu",
+  "NASer",
+  "NAAla",
+  "NAGln",
+  "NAVal",
+  "NAGABA",
+  "NAAnt",
+  "bmPC",
+  "ASHexCer",
+  "Cer_ABP",
+  "Cer_AH",
+  "Cer_NH",
+  "Cer_NH_d9",
+  "Cer_AH_d9"
+ ],
+ "lbm_queries_public": [
+  {
+   "lbm_class": "CAR",
+   "adduct": "[M+H]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "LPC",
+   "adduct": "[M+H]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "LPC",
+   "adduct": "[M+Na]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "LPE",
+   "adduct": "[M+H]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "LPS",
+   "adduct": "[M+H]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "LPG",
+   "adduct": "[M+H]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "LPG",
+   "adduct": "[M+NH4]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "LPI",
+   "adduct": "[M+H]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "LPI",
+   "adduct": "[M+NH4]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "PC",
+   "adduct": "[M+H]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "PC",
+   "adduct": "[M+Na]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "PE",
+   "adduct": "[M+H]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "PE",
+   "adduct": "[M+Na]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "PI",
+   "adduct": "[M+NH4]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "PI",
+   "adduct": "[M+Na]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "PS",
+   "adduct": "[M+H]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "PS",
+   "adduct": "[M+Na]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "PG",
+   "adduct": "[M+NH4]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "BMP",
+   "adduct": "[M+NH4]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "HBMP",
+   "adduct": "[M+NH4]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "CL",
+   "adduct": "[M+NH4]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "EtherLPC",
+   "adduct": "[M+H]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "EtherLPE",
+   "adduct": "[M+H]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "EtherPC",
+   "adduct": "[M+H]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "EtherPE",
+   "adduct": "[M+H]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "Sph",
+   "adduct": "[M+H]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "DHSph",
+   "adduct": "[M+H]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "PhytoSph",
+   "adduct": "[M+H]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "SM",
+   "adduct": "[M+H]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "SM",
+   "adduct": "[M+Na]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "NAE",
+   "adduct": "[M+H]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "GPNAE",
+   "adduct": "[M+H]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "MGDG",
+   "adduct": "[M+NH4]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "DGDG",
+   "adduct": "[M+NH4]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "DGDG",
+   "adduct": "[M+Na]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "MGMG",
+   "adduct": "[M+NH4]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "DGMG",
+   "adduct": "[M+NH4]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "EtherMGDG",
+   "adduct": "[M+NH4]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "EtherDGDG",
+   "adduct": "[M+NH4]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "LDGTS",
+   "adduct": "[M+H]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "LDGTA",
+   "adduct": "[M+H]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "DGTS",
+   "adduct": "[M+H]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "DGTA",
+   "adduct": "[M+H]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "LDGCC",
+   "adduct": "[M+H]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "DGCC",
+   "adduct": "[M+H]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "SQDG",
+   "adduct": "[M+NH4]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "DGGA",
+   "adduct": "[M+NH4]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "SHexCer",
+   "adduct": "[M+H]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "DGGA",
+   "adduct": "[M-H]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "ADGGA",
+   "adduct": "[M+NH4]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "ADGGA",
+   "adduct": "[M-H]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "MG",
+   "adduct": "[M+NH4]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "DG",
+   "adduct": "[M+NH4]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "DG",
+   "adduct": "[M+Na]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "EtherDG",
+   "adduct": "[M+NH4]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "TG",
+   "adduct": "[M+NH4]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "TG",
+   "adduct": "[M+Na]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "EtherTG",
+   "adduct": "[M+NH4]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "EtherTG",
+   "adduct": "[M+Na]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "CE",
+   "adduct": "[M+NH4]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "BRSE",
+   "adduct": "[M+NH4]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "CASE",
+   "adduct": "[M+NH4]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "SISE",
+   "adduct": "[M+NH4]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "STSE",
+   "adduct": "[M+NH4]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "AHexCS",
+   "adduct": "[M+NH4]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "AHexCS",
+   "adduct": "[M-H]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "AHexCS",
+   "adduct": "[M+CH3COO]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "AHexCS",
+   "adduct": "[M+HCOO]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "AHexBRS",
+   "adduct": "[M+NH4]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "AHexBRS",
+   "adduct": "[M-H]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "AHexBRS",
+   "adduct": "[M+CH3COO]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "AHexBRS",
+   "adduct": "[M+HCOO]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "AHexCAS",
+   "adduct": "[M+NH4]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "AHexCAS",
+   "adduct": "[M-H]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "AHexCAS",
+   "adduct": "[M+CH3COO]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "AHexCAS",
+   "adduct": "[M+HCOO]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "AHexSIS",
+   "adduct": "[M+NH4]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "AHexSIS",
+   "adduct": "[M-H]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "AHexSIS",
+   "adduct": "[M+CH3COO]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "AHexSIS",
+   "adduct": "[M+HCOO]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "AHexSTS",
+   "adduct": "[M+NH4]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "AHexSTS",
+   "adduct": "[M-H]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "AHexSTS",
+   "adduct": "[M+CH3COO]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "AHexSTS",
+   "adduct": "[M+HCOO]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "SHex",
+   "adduct": "[M+NH4]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "SSulfate",
+   "adduct": "[M+NH4]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "BASulfate",
+   "adduct": "[M+NH4]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "SHex",
+   "adduct": "[M+HCOO]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "SHex",
+   "adduct": "[M+CH3COO]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "SSulfate",
+   "adduct": "[M-H]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "BASulfate",
+   "adduct": "[M-H]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "CoQ",
+   "adduct": "[M+H]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "Vitamin_D",
+   "adduct": "[M+H]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "Vitamin_D",
+   "adduct": "[M+Na]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "Vitamin_E",
+   "adduct": "[M-H]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "Vitamin_E",
+   "adduct": "[M+CH3COO]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "Vitamin_E",
+   "adduct": "[M+HCOO]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "VAE",
+   "adduct": "[M+H]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "VAE",
+   "adduct": "[M+Na]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "BileAcid",
+   "adduct": "[M-H]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "BileAcid",
+   "adduct": "[M+CH3COO]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "DCAE",
+   "adduct": "[M-H]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "GDCAE",
+   "adduct": "[M-H]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "GLCAE",
+   "adduct": "[M-H]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "TDCAE",
+   "adduct": "[M-H]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "TLCAE",
+   "adduct": "[M-H]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "DCAE",
+   "adduct": "[M+NH4]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "GDCAE",
+   "adduct": "[M+NH4]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "GLCAE",
+   "adduct": "[M+NH4]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "TDCAE",
+   "adduct": "[M+NH4]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "TLCAE",
+   "adduct": "[M+NH4]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "FA",
+   "adduct": "[M-H]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "FAHFA",
+   "adduct": "[M-H]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "DMEDFAHFA",
+   "adduct": "[M+H]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "DMEDFA",
+   "adduct": "[M+H]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "DMEDOxFA",
+   "adduct": "[M+H]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "NAGly",
+   "adduct": "[M-H]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "NAGly",
+   "adduct": "[M+H]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "NAGly",
+   "adduct": "[M+NH4]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "NAGlySer",
+   "adduct": "[M-H]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "NAGlySer",
+   "adduct": "[M+H]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "NAGlySer",
+   "adduct": "[M+NH4]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "NAOrn",
+   "adduct": "[M+H]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "NATau",
+   "adduct": "[M+H]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "NATau",
+   "adduct": "[M+NH4]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "NATau",
+   "adduct": "[M-H]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "SL",
+   "adduct": "[M-H]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "SL",
+   "adduct": "[M+H]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "SL",
+   "adduct": "[M+NH4]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "LPC",
+   "adduct": "[M+CH3COO]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "LPC",
+   "adduct": "[M+HCOO]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "LPC",
+   "adduct": "[M+HCO3]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "LPE",
+   "adduct": "[M-H]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "LPS",
+   "adduct": "[M-H]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "LPG",
+   "adduct": "[M-H]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "LPI",
+   "adduct": "[M-H]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "LPA",
+   "adduct": "[M-H]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "PA",
+   "adduct": "[M-H]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "PC",
+   "adduct": "[M+CH3COO]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "PC",
+   "adduct": "[M+HCOO]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "PC",
+   "adduct": "[M+HCO3]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "PE",
+   "adduct": "[M-H]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "PG",
+   "adduct": "[M-H]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "PI",
+   "adduct": "[M-H]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "PS",
+   "adduct": "[M-H]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "OxPC",
+   "adduct": "[M+CH3COO]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "OxPC",
+   "adduct": "[M+HCOO]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "OxPC",
+   "adduct": "[M+HCO3]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "OxPE",
+   "adduct": "[M-H]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "OxPG",
+   "adduct": "[M-H]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "OxPS",
+   "adduct": "[M-H]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "OxPI",
+   "adduct": "[M-H]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "EtherOxPC",
+   "adduct": "[M+CH3COO]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "EtherOxPC",
+   "adduct": "[M+HCOO]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "EtherOxPC",
+   "adduct": "[M+HCO3]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "EtherOxPE",
+   "adduct": "[M-H]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "PMeOH",
+   "adduct": "[M-H]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "PEtOH",
+   "adduct": "[M-H]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "HBMP",
+   "adduct": "[M-H]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "LNAPE",
+   "adduct": "[M-H]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "LNAPS",
+   "adduct": "[M-H]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "CL",
+   "adduct": "[M-H]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "CL",
+   "adduct": "[M-2H]2-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "DLCL",
+   "adduct": "[M-H]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "MLCL",
+   "adduct": "[M-H]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "EtherPC",
+   "adduct": "[M+CH3COO]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "EtherPC",
+   "adduct": "[M+HCOO]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "EtherPC",
+   "adduct": "[M+HCO3]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "EtherPE",
+   "adduct": "[M-H]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "EtherPS",
+   "adduct": "[M-H]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "EtherPI",
+   "adduct": "[M-H]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "EtherPG",
+   "adduct": "[M-H]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "EtherLPC",
+   "adduct": "[M+CH3COO]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "EtherLPC",
+   "adduct": "[M+HCOO]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "EtherLPC",
+   "adduct": "[M+HCO3]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "EtherLPE",
+   "adduct": "[M-H]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "EtherLPG",
+   "adduct": "[M-H]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "MGDG",
+   "adduct": "[M+CH3COO]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "MGDG",
+   "adduct": "[M+HCOO]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "DGDG",
+   "adduct": "[M+CH3COO]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "DGDG",
+   "adduct": "[M+HCOO]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "LDGTS",
+   "adduct": "[M+CH3COO]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "DGTS",
+   "adduct": "[M+CH3COO]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "LDGTS",
+   "adduct": "[M+HCOO]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "DGTS",
+   "adduct": "[M+HCOO]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "LDGTA",
+   "adduct": "[M+CH3COO]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "DGTA",
+   "adduct": "[M+CH3COO]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "LDGTA",
+   "adduct": "[M+HCOO]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "DGTA",
+   "adduct": "[M+HCOO]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "MGMG",
+   "adduct": "[M+CH3COO]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "MGMG",
+   "adduct": "[M+HCOO]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "DGMG",
+   "adduct": "[M+CH3COO]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "DGMG",
+   "adduct": "[M+HCOO]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "EtherMGDG",
+   "adduct": "[M+CH3COO]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "EtherMGDG",
+   "adduct": "[M+HCOO]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "EtherDGDG",
+   "adduct": "[M+CH3COO]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "EtherDGDG",
+   "adduct": "[M+HCOO]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "EtherSMGDG",
+   "adduct": "[M-H]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "SMGDG",
+   "adduct": "[M-H]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "SQDG",
+   "adduct": "[M-H]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "SM",
+   "adduct": "[M+CH3COO]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "SM",
+   "adduct": "[M+HCOO]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "SM",
+   "adduct": "[M+HCO3]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "Cer_NS",
+   "adduct": "[M+H]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "Cer_NS",
+   "adduct": "[M+H-H2O]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "Cer_NS",
+   "adduct": "[M+Na]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "Cer_NS",
+   "adduct": "[M-H]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "Cer_NS",
+   "adduct": "[M+HCOO]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "Cer_NS",
+   "adduct": "[M+CH3COO]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "Cer_NDS",
+   "adduct": "[M+H]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "Cer_NDS",
+   "adduct": "[M+H-H2O]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "Cer_NDS",
+   "adduct": "[M+Na]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "Cer_NDS",
+   "adduct": "[M-H]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "Cer_NDS",
+   "adduct": "[M+HCOO]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "Cer_NDS",
+   "adduct": "[M+CH3COO]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "Cer_AS",
+   "adduct": "[M-H]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "Cer_AS",
+   "adduct": "[M+HCOO]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "Cer_AS",
+   "adduct": "[M+CH3COO]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "Cer_ADS",
+   "adduct": "[M-H]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "Cer_ADS",
+   "adduct": "[M+HCOO]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "Cer_ADS",
+   "adduct": "[M+CH3COO]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "Cer_BS",
+   "adduct": "[M-H]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "Cer_BS",
+   "adduct": "[M+HCOO]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "Cer_BS",
+   "adduct": "[M+CH3COO]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "Cer_BDS",
+   "adduct": "[M-H]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "Cer_BDS",
+   "adduct": "[M+HCOO]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "Cer_BDS",
+   "adduct": "[M+CH3COO]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "Cer_NP",
+   "adduct": "[M-H]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "Cer_NP",
+   "adduct": "[M+HCOO]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "Cer_NP",
+   "adduct": "[M+CH3COO]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "Cer_NP",
+   "adduct": "[M+H]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "Cer_NP",
+   "adduct": "[M+H-H2O]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "Cer_EOS",
+   "adduct": "[M+H]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "Cer_EOS",
+   "adduct": "[M+H-H2O]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "Cer_EOS",
+   "adduct": "[M-H]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "Cer_EOS",
+   "adduct": "[M+HCOO]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "Cer_EOS",
+   "adduct": "[M+CH3COO]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "Cer_EODS",
+   "adduct": "[M-H]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "Cer_EODS",
+   "adduct": "[M+HCOO]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "Cer_EODS",
+   "adduct": "[M+CH3COO]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "Cer_AP",
+   "adduct": "[M+H]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "Cer_AP",
+   "adduct": "[M+H-H2O]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "Cer_AP",
+   "adduct": "[M-H]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "Cer_AP",
+   "adduct": "[M+HCOO]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "Cer_AP",
+   "adduct": "[M+CH3COO]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "Cer_HS",
+   "adduct": "[M+H]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "Cer_HS",
+   "adduct": "[M+H-H2O]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "Cer_HDS",
+   "adduct": "[M+H]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "Cer_HDS",
+   "adduct": "[M+H-H2O]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "Cer_EBDS",
+   "adduct": "[M+HCOO]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "Cer_EBDS",
+   "adduct": "[M+CH3COO]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "CerP",
+   "adduct": "[M-H]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "CerP",
+   "adduct": "[M+H]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "HexCer_NS",
+   "adduct": "[M+H]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "HexCer_NS",
+   "adduct": "[M+H-H2O]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "HexCer_NS",
+   "adduct": "[M-H]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "HexCer_NS",
+   "adduct": "[M+HCOO]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "HexCer_NS",
+   "adduct": "[M+CH3COO]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "HexCer_NDS",
+   "adduct": "[M+H]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "HexCer_NDS",
+   "adduct": "[M+H-H2O]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "HexCer_NDS",
+   "adduct": "[M-H]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "HexCer_NDS",
+   "adduct": "[M+HCOO]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "HexCer_NDS",
+   "adduct": "[M+CH3COO]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "HexCer_AP",
+   "adduct": "[M+H]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "HexCer_AP",
+   "adduct": "[M+H-H2O]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "HexCer_AP",
+   "adduct": "[M-H]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "HexCer_AP",
+   "adduct": "[M+HCOO]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "HexCer_AP",
+   "adduct": "[M+CH3COO]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "HexCer_EOS",
+   "adduct": "[M+H]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "HexCer_EOS",
+   "adduct": "[M+H-H2O]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "HexCer_EOS",
+   "adduct": "[M-H]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "HexCer_EOS",
+   "adduct": "[M+HCOO]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "HexCer_EOS",
+   "adduct": "[M+CH3COO]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "HexCer_HS",
+   "adduct": "[M+H]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "HexCer_HS",
+   "adduct": "[M+H-H2O]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "HexCer_HS",
+   "adduct": "[M-H]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "HexCer_HS",
+   "adduct": "[M+HCOO]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "HexCer_HS",
+   "adduct": "[M+CH3COO]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "HexCer_HDS",
+   "adduct": "[M+H]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "HexCer_HDS",
+   "adduct": "[M+H-H2O]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "HexCer_HDS",
+   "adduct": "[M-H]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "HexCer_HDS",
+   "adduct": "[M+HCOO]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "HexCer_HDS",
+   "adduct": "[M+CH3COO]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "Hex2Cer",
+   "adduct": "[M+H]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "Hex2Cer",
+   "adduct": "[M+HCOO]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "Hex2Cer",
+   "adduct": "[M+CH3COO]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "Hex3Cer",
+   "adduct": "[M+H]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "Hex3Cer",
+   "adduct": "[M+HCOO]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "Hex3Cer",
+   "adduct": "[M+CH3COO]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "PE_Cer",
+   "adduct": "[M-H]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "PI_Cer",
+   "adduct": "[M-H]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "PI_Cer",
+   "adduct": "[M+H]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "AHexCer",
+   "adduct": "[M-H]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "AHexCer",
+   "adduct": "[M+HCOO]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "AHexCer",
+   "adduct": "[M+CH3COO]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "AHexCer",
+   "adduct": "[M+H]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "AHexCer",
+   "adduct": "[M+H-H2O]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "ASM",
+   "adduct": "[M+H]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "ASM",
+   "adduct": "[M+HCOO]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "ASM",
+   "adduct": "[M+CH3COO]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "SHexCer",
+   "adduct": "[M-H]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "Ac2PIM1",
+   "adduct": "[M-H]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "Ac2PIM2",
+   "adduct": "[M-H]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "Ac3PIM2",
+   "adduct": "[M-H]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "Ac4PIM2",
+   "adduct": "[M-H]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "LipidA",
+   "adduct": "[M-H]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "OxFA",
+   "adduct": "[M-H]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "MMPE",
+   "adduct": "[M+H]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "MMPE",
+   "adduct": "[M-H]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "DMPE",
+   "adduct": "[M-H]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "DMPE",
+   "adduct": "[M+H]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "EGSE",
+   "adduct": "[M+H]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "EGSE",
+   "adduct": "[M+NH4]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "EGSE",
+   "adduct": "[M+Na]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "DEGSE",
+   "adduct": "[M+H]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "DEGSE",
+   "adduct": "[M+NH4]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "DEGSE",
+   "adduct": "[M+Na]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "DSMSE",
+   "adduct": "[M+NH4]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "ST",
+   "adduct": "[M+H]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "ST",
+   "adduct": "[M+NH4]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "ST",
+   "adduct": "[M+Na]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "ST",
+   "adduct": "[M+H-H2O]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "OxTG",
+   "adduct": "[M+NH4]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "TG_EST",
+   "adduct": "[M+NH4]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "MIPC",
+   "adduct": "[M-H]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "MIPC",
+   "adduct": "[M+H]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "LCAE",
+   "adduct": "[M-H]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "LCAE",
+   "adduct": "[M+NH4]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "KLCAE",
+   "adduct": "[M-H]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "KLCAE",
+   "adduct": "[M+NH4]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "KDCAE",
+   "adduct": "[M-H]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "KDCAE",
+   "adduct": "[M+NH4]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "NAE",
+   "adduct": "[M+HCOO]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "NAE",
+   "adduct": "[M+CH3COO]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "GPNAE",
+   "adduct": "[M-H]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "GM1",
+   "adduct": "[M-H]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "GM1",
+   "adduct": "[M-2H]2-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "GM3",
+   "adduct": "[M-H]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "GM3",
+   "adduct": "[M-2H]2-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "GD1a",
+   "adduct": "[M-H]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "GD1a",
+   "adduct": "[M-2H]2-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "GD1b",
+   "adduct": "[M-H]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "GD1b",
+   "adduct": "[M-2H]2-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "GD2",
+   "adduct": "[M-H]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "GD2",
+   "adduct": "[M-2H]2-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "GD3",
+   "adduct": "[M-H]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "GD3",
+   "adduct": "[M-2H]2-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "GQ1b",
+   "adduct": "[M-2H]2-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "GT1b",
+   "adduct": "[M-2H]2-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "NGcGM3",
+   "adduct": "[M-H]-",
+   "ion_mode": "Negative"
+  },
+  {
+   "lbm_class": "GM1",
+   "adduct": "[M+H]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "GM1",
+   "adduct": "[M+2H]2+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "GM1",
+   "adduct": "[M+2NH4]2+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "GM3",
+   "adduct": "[M+NH4]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "GD1a",
+   "adduct": "[M+2H]2+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "GD1a",
+   "adduct": "[M+2NH4]2+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "GD1b",
+   "adduct": "[M+2H]2+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "GD1b",
+   "adduct": "[M+2NH4]2+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "GQ1b",
+   "adduct": "[M+2H]2+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "GQ1b",
+   "adduct": "[M+2NH4]2+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "GT1b",
+   "adduct": "[M+2H]2+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "GT1b",
+   "adduct": "[M+2NH4]2+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "NGcGM3",
+   "adduct": "[M+H]+",
+   "ion_mode": "Positive"
+  },
+  {
+   "lbm_class": "NGcGM3",
+   "adduct": "[M+NH4]+",
+   "ion_mode": "Positive"
+  }
+ ],
+ "default_lipid_query_selection_count": 325,
+ "default_lipid_query_count": 364,
+ "default_solvent_type": "CH3COONH4"
+}

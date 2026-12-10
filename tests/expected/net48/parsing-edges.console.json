@@ -1,0 +1,151 @@
+{
+  "console": {
+    "label": "MSDIAL.console.v5.5.261105-windows-net48-vendor-unsupported.zip (sha256 b919fe2a269a8bf7a7ef6917e8d31f9e7fd7908ac39f9aedd50b41a95b65f21f), the release's Windows build",
+    "version": [
+      "5.5.261208",
+      "commit b0305d327c9b77816496c8bcc2bfdb7f259f6b97"
+    ]
+  },
+  "method_file": "parsing-edges.txt",
+  "refused": true,
+  "refusal": "Illegal characters in path.",
+  "keys": {
+    "applied": [
+      "Mass slice width",
+      "Sigma window value",
+      "Amplitude cut off",
+      "Smoothing level",
+      "Minimum peak width",
+      "Minimum peak height",
+      "Max charge number",
+      "Exclude after precursor",
+      "Ion mode",
+      "Target omics",
+      "Acquisition type",
+      "Smoothing method",
+      "MS1 data type",
+      "MS2 data type",
+      "Machine category",
+      "Solvent type",
+      "Accuracy type",
+      "Blank filtering",
+      "LBM annotator priority",
+      "Lipid RT check",
+      "Automatic RT correction anchor mode",
+      "Automatic RT correction anchor peak selection mode",
+      "RT correction peak selection mode",
+      "Smoothing method",
+      "RT correction peak selection mode",
+      "Searched adduct ions",
+      "Exclude mass list",
+      "Execute RT correction",
+      "Ion mode",
+      "MSP file path",
+      "Text DB file path",
+      "TARGET OMICS",
+      "target omics",
+      "Searched lipid class",
+      "Retention time begin",
+      "Retention time begin",
+      "Retention time begin",
+      "Retention time begin",
+      "Blank filtering",
+      "Blank filtering",
+      "Blank filtering",
+      "Blank filtering",
+      "Blank filtering",
+      "Minimum peak height",
+      "Minimum peak height",
+      "Minimum peak height",
+      "Minimum peak height",
+      "Number of threads",
+      "LBM annotator priority"
+    ],
+    "unrecognised": [
+      ""
+    ],
+    "unusable": [
+      "Retention time begin: NaN",
+      "Retention time end: Infinity",
+      "MS1 mass range begin: infinity",
+      "MS1 mass range end: -Infinity",
+      "MS2 mass range begin: 1e400",
+      "MS2 mass range end: 1,5",
+      "Keep isotope range: 0x10",
+      "Average peak width: 5.5",
+      "Keep original precursor isotopes: yes",
+      "Alignment light mode: 1",
+      "Lipid RT check operating point: 1",
+      "Number of threads: 0",
+      "Retention time tolerance for alignment: ???",
+      "Blank filtering: 2",
+      "LBM annotator priority: 2.0",
+      "Automatic RT correction anchor peak selection rt weight: NaN",
+      "RT correction peak selection RT weight: 1.5",
+      "Retention time begin: nan",
+      "Retention time begin: NAN",
+      "Retention time begin: +Infinity",
+      "Retention time begin: -nan",
+      "Retention time begin: Inf",
+      "Retention time begin: +NaN",
+      "Retention time begin: .e1",
+      "Retention time begin: 1_000",
+      "Retention time begin: 1 000",
+      "Retention time begin: 5-",
+      "Blank filtering: 1, 0",
+      "Blank filtering: 1.0",
+      "Minimum peak height: 2147483648",
+      "LBM annotator priority: 2147483648"
+    ],
+    "blank": [
+      "Isotope text DB file path"
+    ],
+    "repeated": [
+      {
+        "key": "Retention time begin",
+        "lines": 15,
+        "used": "00.5"
+      },
+      {
+        "key": "Minimum peak height",
+        "lines": 6,
+        "used": "1000.0000000001"
+      },
+      {
+        "key": "Ion mode",
+        "lines": 2,
+        "used": "Negative"
+      },
+      {
+        "key": "Target omics",
+        "lines": 3,
+        "used": "Metabolomics"
+      },
+      {
+        "key": "Smoothing method",
+        "lines": 2,
+        "used": "simplemovingaverage, binomialfilter"
+      },
+      {
+        "key": "Blank filtering",
+        "lines": 9,
+        "used": "01"
+      },
+      {
+        "key": "LBM annotator priority",
+        "lines": 4,
+        "used": "00"
+      },
+      {
+        "key": "RT correction peak selection mode",
+        "lines": 2,
+        "used": "Gaussian"
+      },
+      {
+        "key": "Number of threads",
+        "lines": 2,
+        "used": "1.0000000001"
+      }
+    ]
+  }
+}

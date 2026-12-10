@@ -1,0 +1,36 @@
+{
+ "method_file": "lipid-class-order.txt",
+ "exit_code": 1,
+ "findings": [
+  [
+   "warning",
+   "entries-dropped",
+   6
+  ],
+  [
+   "warning",
+   "lipid-class-skipped",
+   4
+  ],
+  [
+   "warning",
+   "lipid-class-skipped",
+   4
+  ],
+  [
+   "warning",
+   "lipid-class-skipped",
+   4
+  ],
+  [
+   "warning",
+   "order-dependent",
+   4
+  ],
+  [
+   "warning",
+   "order-dependent",
+   3
+  ]
+ ]
+}

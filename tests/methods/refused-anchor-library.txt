@@ -1,0 +1,5 @@
+# A user anchor mode without an anchor library.
+Execute automatic RT correction for alignment: True
+Together with alignment: True
+Automatic RT correction anchor mode: Hybrid
+Automatic RT correction anchor library file path:

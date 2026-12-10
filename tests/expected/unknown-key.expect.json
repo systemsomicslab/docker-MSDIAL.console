@@ -1,0 +1,26 @@
+{
+ "method_file": "unknown-key.txt",
+ "exit_code": 1,
+ "findings": [
+  [
+   "warning",
+   "unrecognised-key",
+   8
+  ],
+  [
+   "warning",
+   "unrecognised-key",
+   9
+  ],
+  [
+   "warning",
+   "unrecognised-key",
+   10
+  ],
+  [
+   "warning",
+   "unrecognised-key",
+   11
+  ]
+ ]
+}

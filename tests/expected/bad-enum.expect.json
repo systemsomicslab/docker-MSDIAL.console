@@ -1,0 +1,41 @@
+{
+ "method_file": "bad-enum.txt",
+ "exit_code": 1,
+ "findings": [
+  [
+   "warning",
+   "ignored-value",
+   3
+  ],
+  [
+   "warning",
+   "ignored-value",
+   4
+  ],
+  [
+   "warning",
+   "ignored-value",
+   5
+  ],
+  [
+   "warning",
+   "ignored-value",
+   6
+  ],
+  [
+   "warning",
+   "unusable-value",
+   8
+  ],
+  [
+   "warning",
+   "unusable-value",
+   9
+  ],
+  [
+   "warning",
+   "unusable-value",
+   10
+  ]
+ ]
+}

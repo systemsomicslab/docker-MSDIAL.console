@@ -1,0 +1,12 @@
+# An LC-MS method file with keys the 5.5.261105 LC-MS reader does not recognise.
+# "Collision type" and "Export as mztabM format" are keys of later MS-DIAL builds,
+# "Ionization" is a tutorial heading, and "Minimum peak hieght" is misspelt.
+MS1 data type: Centroid
+MS2 data type: Centroid
+Ion mode: Positive
+Target omics: Metabolomics
+Collision type: EAD
+Export as mztabM format: True
+Ionization: ESI
+Minimum peak hieght: 5000
+Together with alignment: True

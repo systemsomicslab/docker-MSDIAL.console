@@ -1,0 +1,180 @@
+# MS-DIAL console method file for the 'lcms' command.
+# Written by MS-DIAL 5.5.261208. Every value below is the built-in default.
+# One 'Key: value' per line. Keys are not case-sensitive, and lines starting with # are ignored.
+# A comment must be on its own line: text after a value is read as part of the value.
+# A key left blank, or deleted, keeps its built-in default.
+# Relative file paths are resolved against the folder of this method file.
+# When the run starts, what happened to each key is written beside this file as <name>.keys.json.
+
+# Data type
+# Centroid | Profile
+MS1 data type: Centroid
+# Centroid | Profile
+MS2 data type: Centroid
+# Positive | Negative
+Ion mode: Positive
+# Metabolomics | Lipidomics
+Target omics: Metabolomics
+# DDA | SWATH | AIF
+Acquisition type: DDA
+
+# Data collection
+Retention time begin: 0
+Retention time end: 100
+MS1 mass range begin: 0
+MS1 mass range end: 2000
+MS2 mass range begin: 0
+MS2 mass range end: 2000
+MS1 tolerance for centroid: 0.01
+MS2 tolerance for centroid: 0.025
+Number of threads: 2
+
+# Peak detection
+# SimpleMovingAverage | LinearWeightedMovingAverage | SavitzkyGolayFilter | BinomialFilter | LowessFilter | LoessFilter | TimeBasedLinearWeightedMovingAverage
+Smoothing method: LinearWeightedMovingAverage
+Smoothing level: 3
+Minimum peak width: 5
+Minimum peak height: 1000
+Average peak width: 30
+Mass slice width: 0.1
+# Peaks whose m/z lies within the tolerance of one of these masses are removed, as the GUI's exclusion mass list does.
+# Every entry is an m/z and then its tolerance in Da, 0.0001 or more: 149 207 removes every peak within 207 of m/z 149.
+# m/z and tolerance pairs separated by semicolons, e.g. 149:0.5; 207:0.5; 281:0.5. Leave blank to keep every peak.
+Exclude mass list:
+Max charge number: 2
+# Comma-separated and of the same polarity as Ion mode, e.g. [M+H]+,[M+Na]+,[M+NH4]+
+Searched adduct ions: [M+H]+
+
+# Deconvolution
+Sigma window value: 0.5
+Amplitude cut off: 0
+Keep isotope range: 5
+Exclude after precursor: True
+Keep original precursor isotopes: False
+Target CE: 0
+
+# MSP-based annotation
+# MS/MS spectral library (.msp). Leave blank to skip MSP-based annotation.
+MSP file path:
+# Tab-separated table of MSP libraries, each with its own search settings and priority. When it has usable rows, they replace MSP file path, and the settings below fill any column the table leaves out.
+MSP annotator settings file path:
+RT tolerance for MSP-based annotation: 100
+MS1 tolerance for MSP-based annotation: 0.01
+MS2 tolerance for MSP-based annotation: 0.025
+Mass range begin for MSP-based annotation: 0
+Mass range end for MSP-based annotation: 2000
+Relative amplitude cutoff for MSP-based annotation: 0
+Absolute amplitude cutoff for MSP-based annotation: 0
+Square root of weighted dot product cutoff for MSP-based annotation: 0.6
+Square root of simple dot product cutoff for MSP-based annotation: 0.6
+Square root of reverse dot product cutoff for MSP-based annotation: 0.8
+Matched peaks percentage cutoff for MSP-based annotation: 0.25
+Minimum spectrum match for MSP-based annotation: 3
+Total score cutoff for MSP-based annotation: 0.8
+Use retention information for MSP-based annotation scoring: False
+Use retention information for MSP-based annotation filtering: False
+Only report top hit for MSP-based annotation: False
+
+# LBM-based annotation (Target omics: Lipidomics)
+# Lipid library (.lbm). Leave blank to skip LBM-based annotation.
+LBM file path:
+# Breaks a tie between an LBM match and an MSP match of equal evidence: the larger priority is reported.
+LBM annotator priority: 1
+RT tolerance for LBM-based annotation: 100
+MS1 tolerance for LBM-based annotation: 0.01
+MS2 tolerance for LBM-based annotation: 0.025
+Mass range begin for LBM-based annotation: 0
+Mass range end for LBM-based annotation: 2000
+Relative amplitude cutoff for LBM-based annotation: 0
+Absolute amplitude cutoff for LBM-based annotation: 0
+Square root of weighted dot product cutoff for LBM-based annotation: 0.6
+Square root of simple dot product cutoff for LBM-based annotation: 0.6
+Square root of reverse dot product cutoff for LBM-based annotation: 0.8
+Matched peaks percentage cutoff for LBM-based annotation: 0.25
+Minimum spectrum match for LBM-based annotation: 3
+Total score cutoff for LBM-based annotation: 0.8
+Use retention information for LBM-based annotation scoring: False
+Use retention information for LBM-based annotation filtering: False
+# CH3COONH4 | HCOONH4 | NH4HCO3
+Solvent type: CH3COONH4
+
+# Text-based annotation
+# Tab-separated compound list matched by m/z. Leave blank to skip Text-based annotation.
+Text DB file path:
+# Tab-separated table of text libraries, each with its own search settings and priority. When it has usable rows, they replace Text DB file path, and the settings below fill any column the table leaves out.
+Text annotator settings file path:
+RT tolerance for Text-based annotation: 0.1
+Accurate MS1 tolerance for Text-based annotation: 0.01
+Total score cutoff for Text-based annotation: 0.85
+Use retention information for Text-based annotation scoring: False
+Use retention information for Text-based annotation filtering: False
+
+# Alignment
+Alignment reference file ID: 0
+Retention time tolerance for alignment: 0.1
+Retention time factor for alignment: 0.5
+MS1 tolerance for alignment: 0.015
+MS1 factor for alignment: 0.5
+Force insert peaks in gap filling: True
+
+# Filtering
+Peak count filter: 0
+N percent detected in one group: 0
+Remove feature based on peak height fold-change: False
+# SampleMaxOverBlankAve | SampleAveOverBlankAve
+Blank filtering: SampleMaxOverBlankAve
+Fold change for blank filtering: 5
+Keep reference matched metabolites: True
+Keep suggested metabolites: False
+Keep removable features and assigned tag for checking: True
+Replace true zero values with 1/2 of minimum peak height over all samples: False
+
+# Retention time correction
+# Reference compounds whose retention times anchor the correction.
+Compounds library file path for RT correction:
+# Reviewed anchor-peak selection (TSV), the file rtcorrection takes as --selection.
+RT correction peak selection file path:
+Execute RT correction: False
+RT correction with smoothing for RT diff: False
+User setting intercept: 0
+# SampleMinusSampleAverage | SampleMinusReference
+RT diff calc method: SampleMinusSampleAverage
+Interpolation method: Linear
+# UserSetting | FirstPoint | LinearExtrapolation
+Extrapolation method (begin): UserSetting
+# LastPoint | LinearExtrapolation
+Extrapolation method (end): LastPoint
+# HighestIntensity | ClosestToReferenceRt | Weighted
+RT correction peak selection mode: HighestIntensity
+# Between 0 and 1.
+RT correction peak selection RT weight: 0.5
+
+# Lipid retention-time check (Target omics: Lipidomics)
+# Confirms a lipid annotation whose class, total carbons, double bonds and oxygens elute in reversed-phase order
+# among the run's other MS/MS-backed annotations of the class. It only ever sets the Confirmed tag; conflicts go to
+# <alignment>_lipidrt_review.tsv. Auto runs it when Target omics is Lipidomics; False turns it off.
+# Auto | True | False
+Lipid RT check: Auto
+# Strict also requires corroboration (in a single-polarity run, a second adduct of the same feature); Mid and Balanced accept weaker support.
+# Strict | HighPrecision | Mid | Balanced
+Lipid RT check operating point: HighPrecision
+# Other (HILIC, SFC, direct infusion) evaluates nothing; Auto and ReversedPhase both test the data for reversed-phase order.
+# Auto | ReversedPhase | Other
+Lipid RT check chromatography: Auto
+# Mammalian adds the chain rules: no fatty chain with 7 or more double bonds; sphingolipid N-acyl and base limits. No lipid class is excluded.
+# None | Mammalian
+Lipid RT check plausibility profile: None
+# A class-level-only match: Confirmed with its feature (Consistent), only when corroborated (Corroborated; in a single-polarity run, by a second adduct), or never (Never).
+# Consistent | Corroborated | Never
+Lipid RT check class-level matches: Corroborated
+# Block withholds a less intense feature of the same species name at another RT.
+# Allow | Block
+Lipid RT check minor duplicates: Allow
+# Block withholds a feature seen only as Na, K, Li or multiply charged ions.
+# Evaluate | Block
+Lipid RT check secondary-only features: Evaluate
+
+# Console output
+Alignment light mode: False
+Detailed alignment provenance: False
+Export annotation candidates: False

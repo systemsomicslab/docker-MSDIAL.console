@@ -1,0 +1,11 @@
+{
+ "method_file": "refused-blank-filtering-fold.txt",
+ "exit_code": 2,
+ "findings": [
+  [
+   "refusal",
+   "blank-filtering-conflict",
+   null
+  ]
+ ]
+}

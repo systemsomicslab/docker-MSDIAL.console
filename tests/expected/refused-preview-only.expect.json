@@ -1,0 +1,16 @@
+{
+ "method_file": "refused-preview-only.txt",
+ "exit_code": 2,
+ "findings": [
+  [
+   "warning",
+   "unusable-value",
+   4
+  ],
+  [
+   "refusal",
+   "preview-only-unusable",
+   4
+  ]
+ ]
+}

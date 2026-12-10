@@ -1,0 +1,51 @@
+{
+ "method_file": "format-rules.txt",
+ "exit_code": 1,
+ "findings": [
+  [
+   "warning",
+   "unusable-value",
+   6
+  ],
+  [
+   "warning",
+   "ignored-value",
+   10
+  ],
+  [
+   "warning",
+   "no-separator",
+   11
+  ],
+  [
+   "warning",
+   "windows-path",
+   14
+  ],
+  [
+   "warning",
+   "non-finite-number",
+   15
+  ],
+  [
+   "warning",
+   "repeated-key",
+   13
+  ],
+  [
+   "warning",
+   "same-setting",
+   4
+  ],
+  [
+   "warning",
+   "same-setting",
+   8
+  ],
+  [
+   "warning",
+   "adduct-polarity",
+   16
+  ]
+ ]
+}

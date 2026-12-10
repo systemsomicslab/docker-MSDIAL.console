@@ -1,0 +1,25 @@
+{
+  "console": {
+    "label": "MSDIAL.console.v5.5.261105-linux-net8-vendor-unsupported.zip (sha256 84ce35b6be2797ed26e4965aa3122d1afb8de74652492ea2f94602419edda049, the asset the Dockerfile pins): its managed assemblies run with the .NET 8 runtime",
+    "version": [
+      "5.5.261208",
+      "commit b0305d327c9b77816496c8bcc2bfdb7f259f6b97"
+    ]
+  },
+  "method_file": "refused-automatic-rt-settings.txt",
+  "refused": true,
+  "refusal": "Automatic alignment RT correction settings cannot be used: The maximum anchor count must not be below the minimum anchor count. (Parameter 'MaximumAnchorCount')",
+  "keys": {
+    "applied": [
+      "Execute automatic RT correction for alignment",
+      "Together with alignment",
+      "Automatic RT correction minimum anchors",
+      "Automatic RT correction maximum anchors",
+      "Automatic RT correction reference centrality weight"
+    ],
+    "unrecognised": [],
+    "unusable": [],
+    "blank": [],
+    "repeated": []
+  }
+}

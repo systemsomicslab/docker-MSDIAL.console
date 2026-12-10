@@ -1,0 +1,6 @@
+# Automatic RT correction with settings the release's range check refuses.
+Execute automatic RT correction for alignment: True
+Together with alignment: True
+Automatic RT correction minimum anchors: 4
+Automatic RT correction maximum anchors: 3
+Automatic RT correction reference centrality weight: 1.5

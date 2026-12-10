@@ -1,0 +1,11 @@
+{
+ "method_file": "refused-rt-correction-library.txt",
+ "exit_code": 2,
+ "findings": [
+  [
+   "refusal",
+   "rt-correction-library-required",
+   null
+  ]
+ ]
+}

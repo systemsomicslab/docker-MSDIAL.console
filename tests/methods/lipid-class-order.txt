@@ -1,0 +1,6 @@
+# Order-dependent lines around "Searched lipid class".
+Target omics: Lipidomics
+Solvent type: HCOONH4
+Searched lipid class: PC [M+H]+; PE [M+H]+;LPC [M+H]+;pc [M+H]+;PC [M+Hx]+
+Ion mode: Negative
+Searched adduct ions: [M-H]-, [M+HCOO]-, M-H

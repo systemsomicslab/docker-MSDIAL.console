@@ -1,0 +1,2 @@
+# Preview only, without the automatic RT correction it previews.
+Automatic RT correction preview only: True

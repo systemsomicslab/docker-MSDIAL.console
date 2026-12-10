@@ -1,0 +1,6 @@
+# Both blank-filtering shorthand keys, as an older lipidomics example writes them.
+# The 5.5.261105 Console refuses this file before reading any data.
+Ion mode: Negative
+Target omics: Lipidomics
+Sample max / blank average: 5
+Sample average / blank average: 5

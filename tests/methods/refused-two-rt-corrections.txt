@@ -1,0 +1,5 @@
+# The user-defined and the automatic RT correction switched on together.
+Execute RT correction: True
+Compounds library file path for RT correction: rt-standards.txt
+Execute automatic RT correction for alignment: True
+Together with alignment: True

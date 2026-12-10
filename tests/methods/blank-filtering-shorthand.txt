@@ -1,0 +1,4 @@
+# A shorthand key that agrees with both long keys is accepted.
+Blank filtering: SampleMaxOverBlankAve
+Fold change for blank filtering: 5.0
+Sample max / blank average: 5
