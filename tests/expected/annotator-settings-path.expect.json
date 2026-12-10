@@ -1,0 +1,11 @@
+{
+ "method_file": "annotator-settings-path.txt",
+ "exit_code": 1,
+ "findings": [
+  [
+   "warning",
+   "annotator-settings-path-characters",
+   null
+  ]
+ ]
+}

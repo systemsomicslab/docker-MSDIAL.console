@@ -1,0 +1,8 @@
+# Isotope tracking keys. The release's template leaves them out as not working from the
+# Console, but the aligner runs isotope tracking when 'Tracking isotope label' is True. Here the
+# dictionary ID names no element and the non-labelled reference ID names no file.
+Together with alignment: True
+Tracking isotope label: True
+Isotope tracking dictionary ID: 9
+Non labeled reference ID: -1
+Fully labeled reference ID: 3

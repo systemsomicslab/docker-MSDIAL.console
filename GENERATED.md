@@ -12,7 +12,7 @@ All three inputs come from the same release.
 | Input | What it supplies | Kept in this repository as |
 | --- | --- | --- |
 | `tests/MSDIAL5/MsdialCoreTestApp/Parser/ConfigParser.cs` at the tag, read with `git show` | every key and alias, the value parser of each key, the accepted enum names (including the older keys that accept only a subset), ranges, what happens to a value the reader cannot use, and the source line of each | nothing; the generator reads the tag |
-| `LcmsProcess.cs`, `AutomaticAlignmentRetentionTimeCorrection.cs`, `AutomaticRtCorrectionUserAnchors.cs`, `RetentionTimeCorrectionProcess.cs`, `MethodFileTemplate.cs`, `MsRefSearchParameterBase.cs` at the tag | the start-up refusals and their source lines, the keys that are read but used by no process, the square-root (cosine-scale) keys | nothing; the generator reads the tag |
+| `LcmsProcess.cs`, `AutomaticAlignmentRetentionTimeCorrection.cs`, `AutomaticRtCorrectionUserAnchors.cs`, `RetentionTimeCorrectionProcess.cs`, `MethodFileTemplate.cs`, `MsRefSearchParameterBase.cs`, `AdductIonParser.cs`, `AdductIon.cs`, `PeakAligner.cs`, `IsotopeTracking.cs`, `ParameterBase.cs`, `LcmsAlignmentLightRunner.cs` at the tag | the start-up refusals and their source lines, the keys that are read but used by no process, the square-root (cosine-scale) keys, what the alignment does with the isotope tracking keys and the isotope dictionary they index | nothing; the generator reads the tag |
 | The template the release writes, `MSDIALCUI template lcms` | the display spelling and the default of the 108 keys it writes (8 of them left blank) | `tests/methods/template-lcms.txt` |
 | A reflection dump of the release's `MsdialLcmsParameter` | the default of every key the template leaves out, the CLR type behind each key, the member names and values of every enum, and the 364 public LBM queries `Searched lipid class` selects from | `schema/sources/release-dump-lcms-5.5.261105.json` |
 
@@ -90,13 +90,24 @@ MsdialWorkbench) should be checked with that command instead; this schema and sc
 * `template lcms` from the Linux (net8) and the Windows (net48) build are identical.
 * The 200 accepted spellings (180 keys and 20 aliases) agree with an inventory made independently from the same
   tag by reading the source by hand.
-* For each of the 17 files in `tests/methods/`, the Console of both builds was run with an empty input folder
+* For each of the 22 files in `tests/methods/`, the Console of both builds was run with an empty input folder
   (`MSDIALCUI lcms -i empty -o out -m FILE`). A file that passes every method-file check reaches
   "Loading analysis files.." and stops at "No input file existed."; a refused file stops earlier with its own
   message. The key record it wrote (`FILE.keys.json`) and the refusal are in `tests/expected/*.console.json`
   (net8) and `tests/expected/net48/*.console.json`. `tests/run_tests.py` requires `validate_method.py` to
-  reproduce every key record exactly and to refuse exactly the files the Console refused, naming the
-  Console's refusal first.
+  reproduce every key record exactly (or to know that the Console wrote none), to refuse exactly the files the
+  Console refused, and to give, as the `console_message` of its first refusal, exactly the line the Console
+  printed (the Windows console prints a character outside ASCII as `?`).
 * The net8 results were recorded with the Linux asset's managed assemblies on the .NET 8 runtime of a Windows
   machine, not inside the Linux container. Parsing is the same code; behaviour that depends on the operating
   system's path rules (a Windows path read on Linux) was not recorded and is stated as an inference.
+* A NUL character inside a library path was observed on both Windows builds (the path ends at the NUL, and a
+  path with nothing before it stops the run). That the Linux build stops with "Null character in path." is
+  inferred from the .NET runtime and not observed; the validator warns about it rather than refusing.
+* The key folding (a capital I with dot above, U+0130, read as `i`) was observed on a machine with a
+  non-Turkish culture. Under a Turkish culture `string.ToLower()` maps letters differently; that was not
+  tested.
+* What isotope tracking does in a run (`x-msdial-effect` of the five isotope tracking keys) is read from the
+  source at the tag, not observed: no run with data and `Tracking isotope label: True` was made. The release's
+  template calls the feature unsupported from the Console; the schema keeps that statement as
+  `template_statement` and does not mark the keys as without effect.

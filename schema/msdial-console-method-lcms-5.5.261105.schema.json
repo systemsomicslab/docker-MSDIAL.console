@@ -36,25 +36,31 @@
     "separator": "The first ':' or '=' on the line, whichever comes first; the value may contain further ':' or '=' (for example a Windows path).",
     "comments": "Only whole lines starting with '#'. Text after a value is part of the value.",
     "trimming": "Key and value are trimmed; then one pair of matching surrounding quotes (\" or ') is removed from the value and it is trimmed again.",
-    "key_matching": "case-insensitive (lower-cased); internal spacing and punctuation must match exactly",
+    "key_matching": "Case-insensitive: the readers switch on the key lower-cased with string.ToLower() of the current culture, a simple per-character case mapping (in a non-Turkish culture a capital I with dot above, U+0130, becomes 'i'); internal spacing and punctuation must match exactly. The key record counts repeats with OrdinalIgnoreCase (simple upper-casing), so two spellings that differ by such a character select the same key without being reported as repeated.",
     "blank_values": "A key with an empty value is recorded as blank and keeps its default.",
     "repeated_keys": "last-applied-line-wins: every line is read in order; a blank or unusable later line leaves the earlier value in place. Repeats are counted per spelling, ignoring case, so two different spellings of one setting are not reported as repeated.",
     "unrecognised_keys": "Recorded as unrecognised and printed as NO EFFECT; never fatal.",
     "unusable_values": "A recognised key whose value cannot be read is recorded as unusable and keeps its default; never fatal by itself.",
-    "numbers": "double.TryParse with NumberStyles.Float and the invariant culture: optional sign, '.' as decimal separator, optional exponent, no thousands separators. The net8 build (Linux, the Docker image) also reads NaN and Infinity in any letter case, and reads an overflow such as 1e400 as Infinity; the Windows net48 build records those values as unusable. The numeric types of this schema exclude non-finite values.",
+    "numbers": "double.TryParse with NumberStyles.Float and the invariant culture: optional sign, '.' as decimal separator, optional exponent, no thousands separators. The net8 build (Linux, the Docker image) also reads NaN and Infinity in any letter case, and reads an overflow such as 1e400 as Infinity; the Windows net48 build records those values as unusable. Both builds accept NUL characters after a number (after any trailing white space), as .NET number parsing does; NaN and Infinity followed by a NUL are unusable. The numeric types of this schema exclude non-finite values.",
     "relative_paths": "Library paths are resolved against the method file's folder; the working directory is used only when the file is not in the method file's folder but is in the working directory (the Console then says so). Environment variables are expanded. The annotator settings tables are read relative to the method file's folder only. On the Linux image a Windows path such as C:\\x is not rooted and is read as a relative path.",
     "key_record": "<method stem>.keys.json beside the method file, schema msdial-method-file-keys.v1, with applied, unrecognised, unusable ('key: value'), blank and repeated ({key, lines, used})."
   },
   "x-msdial-refusals": [
     {
+      "id": "reader-exception",
+      "rule": "An adduct that passes the release's adduct format check but cannot be converted stops the reader on its line: in 'Searched adduct ions', or in an entry of 'Searched lipid class' whose class is an LbmClass name, a charge or multimer count of 2147483648 or more ('Value was either too large or too small for an Int32.'), or one written in decimal digits other than 0-9, which the format check's \\d accepts (for example Arabic-Indic digits in a file with a byte-order mark: 'Input string was not in a correct format.' on net48, \"The input string '<digits>' was not in a correct format.\" on net8); on the Windows net48 build also a multiplier inside the brackets too large for a Double ('Value was either too large or too small for a Double.'). The Console prints the exception, writes no key record and exits with status 1.",
+      "source": "src/Common/CommonStandard/Parser/AdductIonParser.cs:179",
+      "checked_at": "src/Common/CommonStandard/DataObj/Property/AdductIon.cs:105"
+    },
+    {
       "id": "blank-filtering-conflict",
-      "rule": "Both shorthand keys ('Sample max / blank average' and 'Sample average / blank average') applied, or a shorthand key applied together with a different applied 'Blank filtering' or a different applied 'Fold change for blank filtering' (compared as float). Raised after the key record is written.",
+      "rule": "Both shorthand keys ('Sample max / blank average' and 'Sample average / blank average') applied, or a shorthand key applied together with a different applied 'Blank filtering' or a different applied 'Fold change for blank filtering' (compared as float). Raised after the key record is written, with the message \"Method file '<file name>': \" followed by the conflict.",
       "source": "tests/MSDIAL5/MsdialCoreTestApp/Parser/ConfigParser.cs:1535"
     },
     {
       "id": "illegal-path-characters",
       "runtime": "net48",
-      "rule": "Windows net48 build only: a non-blank library path (MSP, LBM, Text DB, Isotope text DB, the two compound libraries, RT correction peak selection file, automatic RT correction anchor library) holding a character .NET Framework refuses in a path (any of the five characters <, >, |, * and ?, a double quote, or a control character such as a tab) or a colon after the drive letter. Path.GetFullPath throws while the reader resolves the paths, after the key record is written. A non-ASCII character in a file without a byte-order mark is read as '?', so a path with non-ASCII characters is refused too. The net8 build accepts these paths (and then finds no file).",
+      "rule": "Windows net48 build only. The reader resolves each non-blank library path (MSP, LBM, Text DB, Isotope text DB, the two compound libraries, RT correction peak selection file, automatic RT correction anchor library) after the key record is written: it expands environment variables, which on .NET Framework ends the path at its first NUL character, and calls Path.GetFullPath. A path holding a character .NET Framework refuses in a path (any of the five characters <, >, |, * and ?, a double quote, or a control character such as a tab) stops the run with 'Illegal characters in path.', a colon after the drive letter with 'The given path's format is not supported.', and a path that is empty before its first NUL with 'The path is not of a legal form.'. The reader stops at the first such path. A non-ASCII character in a file without a byte-order mark is read as '?', so a path with non-ASCII characters is refused too. The net8 build accepts these characters (and then finds no file). A NUL character inside a path is expected to stop the Linux build ('Null character in path.'); that is inferred from the .NET runtime, not observed with this release.",
       "source": "tests/MSDIAL5/MsdialCoreTestApp/Parser/ConfigParser.cs:1314",
       "checked_at": "tests/MSDIAL5/MsdialCoreTestApp/Parser/ConfigParser.cs:569"
     },
@@ -80,7 +86,7 @@
     },
     {
       "id": "automatic-rt-correction-settings",
-      "rule": "When automatic RT correction is executed: MS1 tolerance for alignment > 0, RT bin width > 0, match RT tolerance > 0, minimum anchors >= 2, maximum anchors >= minimum anchors, intensity quantile, maximum peak width quantile, minimum sample coverage, reference centrality weight and anchor peak selection RT weight in [0, 1], local support RT window >= 0 (NaN fails every check).",
+      "rule": "When automatic RT correction is executed: MS1 tolerance for alignment > 0, RT bin width > 0, match RT tolerance > 0, minimum anchors >= 2, maximum anchors >= minimum anchors, intensity quantile, maximum peak width quantile, minimum sample coverage, reference centrality weight and anchor peak selection RT weight in [0, 1], local support RT window >= 0 (NaN fails every check). The checks run in this order and the first failure is the only one reported, as an ArgumentOutOfRangeException: 'Automatic alignment RT correction settings cannot be used: ' and the check's text, then \" (Parameter '<name>')\" on net8 or a line 'Parameter name: <name>' on net48, and a line 'Actual value was <value>.'.",
       "source": "src/MSDIAL5/MsdialLcMsApi/Algorithm/Alignment/AutomaticAlignmentRetentionTimeCorrection.cs:998",
       "checked_at": "tests/MSDIAL5/MsdialCoreTestApp/Process/LcmsProcess.cs:115"
     },
@@ -93,6 +99,16 @@
       "id": "rt-correction-library-required",
       "rule": "'Execute RT correction' True and a blank 'Compounds library file path for RT correction' (a missing file, or one with no enabled standard, is refused too, which needs the file to check).",
       "source": "tests/MSDIAL5/MsdialCoreTestApp/Process/RetentionTimeCorrectionProcess.cs:161"
+    },
+    {
+      "id": "annotator-settings-path-characters",
+      "runtime": "net48",
+      "rule": "Windows net48 build only: 'MSP annotator settings file path' or 'Text annotator settings file path' holding a double quote, <, >, | or a control character (NUL included) stops the run with 'Illegal characters in path.': these two paths are not resolved like the library paths but passed as read to Path.IsPathRooted, which refuses those characters (*, ? and ':' pass, and the table is then not found). The MSP table is read after the RT correction library check, before the analysis files are read; the Text table after the analysis files are listed, before any data are processed. A preview ('Automatic RT correction preview only: True') reads neither.",
+      "source": "tests/MSDIAL5/MsdialCoreTestApp/Parser/ConfigParser.cs:709",
+      "checked_at": [
+        "tests/MSDIAL5/MsdialCoreTestApp/Process/LcmsProcess.cs:160",
+        "tests/MSDIAL5/MsdialCoreTestApp/Process/LcmsProcess.cs:202"
+      ]
     }
   ],
   "properties": {
@@ -534,7 +550,7 @@
       "type": "string",
       "default": "[M+H]+",
       "x-msdial-default-source": "template",
-      "description": "Default: The parameter object starts with no adducts and peak character estimation falls back to [M+H]+ (Positive) or [M-H]- (Negative); the template writes that fallback. With Ion mode: Negative the default is [M-H]-. (constructor value: an empty list) Comma-separated adduct ions, for example [M+H]+,[M+Na]+. Each entry is trimmed and checked with the release's adduct format check; malformed entries are dropped without a word, and the value is unusable only when no entry is valid. Polarity is not checked against Ion mode.",
+      "description": "Default: The parameter object starts with no adducts and peak character estimation falls back to [M+H]+ (Positive) or [M-H]- (Negative); the template writes that fallback. With Ion mode: Negative the default is [M-H]-. (constructor value: an empty list) Comma-separated adduct ions, for example [M+H]+,[M+Na]+. Each entry is trimmed and checked with the release's adduct format check; malformed entries are dropped without a word, and the value is unusable only when no entry is valid. Polarity is not checked against Ion mode. An entry that passes the format check but whose charge or multimer count the release cannot convert (2147483648 or more, or digits other than 0-9) stops the reader (x-msdial-refusals: reader-exception).",
       "x-msdial-parser": "adduct-list",
       "x-msdial-on-invalid": "entries-dropped",
       "x-msdial-target": [
@@ -667,7 +683,7 @@
       "type": "string",
       "default": "",
       "x-msdial-default-source": "template",
-      "description": "A tab-separated table whose usable rows replace 'MSP file path'. Its own columns are outside this schema; some of its values refuse the run.",
+      "description": "A tab-separated table whose usable rows replace 'MSP file path'. Its own columns are outside this schema; some of its values refuse the run. Resolved against the method file's folder only, without environment expansion; on the Windows net48 build a double quote, <, >, | or a control character in the path refuses the run.",
       "x-msdial-parser": "text",
       "x-msdial-on-invalid": "none",
       "x-msdial-target": [
@@ -1324,7 +1340,7 @@
       "type": "string",
       "default": "",
       "x-msdial-default-source": "template",
-      "description": "",
+      "description": "Resolved against the method file's folder only, without environment expansion; on the Windows net48 build a double quote, <, >, | or a control character in the path refuses the run, after the analysis files are listed.",
       "x-msdial-parser": "text",
       "x-msdial-on-invalid": "none",
       "x-msdial-target": [
@@ -2174,7 +2190,7 @@
       "title": "Searched lipid class",
       "type": "string",
       "x-msdial-default-source": "none: the key has no value of its own when absent",
-      "description": "When the key is absent, the release's built-in selection applies (325 of 364 queries selected, solvent CH3COONH4). Semicolon-separated entries, each '<LbmClass> <adduct>' separated by exactly one space, for example 'PC [M+H]+;PE [M+H]+'. Reading the key rebuilds the LBM query list from the release's built-in queries of the Ion mode in force at that line, using 'Is private version' as read so far, selects only the listed entries, and resets Solvent type to CH3COONH4. An entry whose class is not an LbmClass name (case-sensitive), whose adduct is malformed, or that has no query for that ion mode is skipped without a word, and a space after ';' makes the class name empty, so that entry is skipped too. The key is always recorded as applied.",
+      "description": "When the key is absent, the release's built-in selection applies (325 of 364 queries selected, solvent CH3COONH4). Semicolon-separated entries, each '<LbmClass> <adduct>' separated by exactly one space, for example 'PC [M+H]+;PE [M+H]+'. Reading the key rebuilds the LBM query list from the release's built-in queries of the Ion mode in force at that line, using 'Is private version' as read so far, selects only the listed entries, and resets Solvent type to CH3COONH4. An entry whose class is not an LbmClass name (case-sensitive), whose adduct is malformed, or that has no query for that ion mode is skipped without a word, and a space after ';' makes the class name empty, so that entry is skipped too. The key is always recorded as applied. An entry with an LbmClass name and an adduct whose charge or multimer count the release cannot convert stops the reader (x-msdial-refusals: reader-exception).",
       "x-msdial-parser": "lipid-class-list",
       "x-msdial-on-invalid": "entries-skipped",
       "x-msdial-target": [
@@ -3701,11 +3717,14 @@
       "default": false,
       "x-msdial-default-source": "parameter object",
       "x-msdial-effect": {
-        "read_but_unused": true,
-        "statement": "Isotope tracking does not work from the Console in this release, in the words of the release's own template source, which therefore leaves the isotope tracking keys out.",
-        "source": "tests/MSDIAL5/MsdialCoreTestApp/Parser/MethodFileTemplate.cs:52"
+        "read_but_unused": false,
+        "template_statement": "The release's template leaves the isotope tracking keys out, listing isotope tracking among 'the features that do not work from the Console yet'.",
+        "template_source": "tests/MSDIAL5/MsdialCoreTestApp/Parser/MethodFileTemplate.cs:52",
+        "used_when": "'Together with alignment: True' and 'Alignment light mode: False' (both the default)",
+        "statement": "The release runs isotope tracking although its template calls it unsupported: when the run aligns without Alignment light mode, the aligner (tests/MSDIAL5/MsdialCoreTestApp/Process/LcmsProcess.cs:631) tracks isotope labels on the aligned spots before they are saved and exported (src/MSDIAL5/MsdialCore/Algorithm/Alignment/PeakAligner.cs:68). Tracking clears the annotation of every aligned spot whose representative file is not the one 'Non labeled reference ID' names (src/MSDIAL5/MsdialCore/Algorithm/IsotopeTracking.cs:187) and assigns each spot an isotope parent and label count. An 'Isotope tracking dictionary ID' outside 0 to 8 makes alignment fail with an index error, and so can a reference ID that names no analysis file. Alignment light mode does not run it.",
+        "source": "src/MSDIAL5/MsdialCore/Algorithm/Alignment/PeakAligner.cs:68"
       },
-      "description": "True or False in any letter case; anything else ('yes', '1') is unusable.",
+      "description": "True or False in any letter case; anything else ('yes', '1') is unusable. The release runs isotope tracking although its template calls it unsupported: when the run aligns without Alignment light mode, the aligner (tests/MSDIAL5/MsdialCoreTestApp/Process/LcmsProcess.cs:631) tracks isotope labels on the aligned spots before they are saved and exported (src/MSDIAL5/MsdialCore/Algorithm/Alignment/PeakAligner.cs:68). Tracking clears the annotation of every aligned spot whose representative file is not the one 'Non labeled reference ID' names (src/MSDIAL5/MsdialCore/Algorithm/IsotopeTracking.cs:187) and assigns each spot an isotope parent and label count. An 'Isotope tracking dictionary ID' outside 0 to 8 makes alignment fail with an index error, and so can a reference ID that names no analysis file. Alignment light mode does not run it.",
       "x-msdial-parser": "boolean",
       "x-msdial-on-invalid": "unusable",
       "x-msdial-target": [
@@ -3722,11 +3741,14 @@
       "default": false,
       "x-msdial-default-source": "parameter object",
       "x-msdial-effect": {
-        "read_but_unused": true,
-        "statement": "Isotope tracking does not work from the Console in this release, in the words of the release's own template source, which therefore leaves the isotope tracking keys out.",
-        "source": "tests/MSDIAL5/MsdialCoreTestApp/Parser/MethodFileTemplate.cs:52"
+        "read_but_unused": false,
+        "template_statement": "The release's template leaves the isotope tracking keys out, listing isotope tracking among 'the features that do not work from the Console yet'.",
+        "template_source": "tests/MSDIAL5/MsdialCoreTestApp/Parser/MethodFileTemplate.cs:52",
+        "used_when": "'Tracking isotope label: True', 'Together with alignment: True' and 'Alignment light mode: False'",
+        "statement": "Makes isotope tracking also read the peaks of the file 'Fully labeled reference ID' names. No effect unless 'Tracking isotope label' is True.",
+        "source": "src/MSDIAL5/MsdialCore/Algorithm/IsotopeTracking.cs:38"
       },
-      "description": "True or False in any letter case; anything else ('yes', '1') is unusable.",
+      "description": "True or False in any letter case; anything else ('yes', '1') is unusable. Makes isotope tracking also read the peaks of the file 'Fully labeled reference ID' names. No effect unless 'Tracking isotope label' is True.",
       "x-msdial-parser": "boolean",
       "x-msdial-on-invalid": "unusable",
       "x-msdial-target": [
@@ -3743,11 +3765,19 @@
       "default": 0,
       "x-msdial-default-source": "parameter object",
       "x-msdial-effect": {
-        "read_but_unused": true,
-        "statement": "Isotope tracking does not work from the Console in this release, in the words of the release's own template source, which therefore leaves the isotope tracking keys out.",
-        "source": "tests/MSDIAL5/MsdialCoreTestApp/Parser/MethodFileTemplate.cs:52"
+        "read_but_unused": false,
+        "template_statement": "The release's template leaves the isotope tracking keys out, listing isotope tracking among 'the features that do not work from the Console yet'.",
+        "template_source": "tests/MSDIAL5/MsdialCoreTestApp/Parser/MethodFileTemplate.cs:52",
+        "used_when": "'Tracking isotope label: True', 'Together with alignment: True' and 'Alignment light mode: False'",
+        "statement": "The analysis file without label, as its index in the order the run reads the files (0 is the first). Isotope tracking keeps annotations only for spots this file represents and reads its peaks; an index that names no analysis file can make alignment fail with an index error. No effect unless 'Tracking isotope label' is True.",
+        "source": "src/MSDIAL5/MsdialCore/Algorithm/IsotopeTracking.cs:187",
+        "index_used_at": "src/MSDIAL5/MsdialCore/Algorithm/IsotopeTracking.cs:40"
       },
-      "description": "A whole number; a real number naming a whole number ('5.0') is accepted.",
+      "x-msdial-valid-when-used": {
+        "minimum": 0,
+        "below": "the number of analysis files"
+      },
+      "description": "A whole number; a real number naming a whole number ('5.0') is accepted. The analysis file without label, as its index in the order the run reads the files (0 is the first). Isotope tracking keeps annotations only for spots this file represents and reads its peaks; an index that names no analysis file can make alignment fail with an index error. No effect unless 'Tracking isotope label' is True.",
       "x-msdial-parser": "count",
       "x-msdial-on-invalid": "unusable",
       "x-msdial-target": [
@@ -3764,11 +3794,19 @@
       "default": 0,
       "x-msdial-default-source": "parameter object",
       "x-msdial-effect": {
-        "read_but_unused": true,
-        "statement": "Isotope tracking does not work from the Console in this release, in the words of the release's own template source, which therefore leaves the isotope tracking keys out.",
-        "source": "tests/MSDIAL5/MsdialCoreTestApp/Parser/MethodFileTemplate.cs:52"
+        "read_but_unused": false,
+        "template_statement": "The release's template leaves the isotope tracking keys out, listing isotope tracking among 'the features that do not work from the Console yet'.",
+        "template_source": "tests/MSDIAL5/MsdialCoreTestApp/Parser/MethodFileTemplate.cs:52",
+        "used_when": "'Tracking isotope label: True', 'Set fully labeled reference file: True', 'Together with alignment: True' and 'Alignment light mode: False'",
+        "statement": "The fully labelled analysis file, as its index in the order the run reads the files (0 is the first); an index that names no analysis file can make alignment fail with an index error. No effect unless 'Tracking isotope label' and 'Set fully labeled reference file' are True.",
+        "source": "src/MSDIAL5/MsdialCore/Algorithm/IsotopeTracking.cs:38",
+        "index_used_at": "src/MSDIAL5/MsdialCore/Algorithm/IsotopeTracking.cs:151"
       },
-      "description": "A whole number; a real number naming a whole number ('5.0') is accepted.",
+      "x-msdial-valid-when-used": {
+        "minimum": 0,
+        "below": "the number of analysis files"
+      },
+      "description": "A whole number; a real number naming a whole number ('5.0') is accepted. The fully labelled analysis file, as its index in the order the run reads the files (0 is the first); an index that names no analysis file can make alignment fail with an index error. No effect unless 'Tracking isotope label' and 'Set fully labeled reference file' are True.",
       "x-msdial-parser": "count",
       "x-msdial-on-invalid": "unusable",
       "x-msdial-target": [
@@ -3785,11 +3823,20 @@
       "default": 0,
       "x-msdial-default-source": "parameter object",
       "x-msdial-effect": {
-        "read_but_unused": true,
-        "statement": "Isotope tracking does not work from the Console in this release, in the words of the release's own template source, which therefore leaves the isotope tracking keys out.",
-        "source": "tests/MSDIAL5/MsdialCoreTestApp/Parser/MethodFileTemplate.cs:52"
+        "read_but_unused": false,
+        "template_statement": "The release's template leaves the isotope tracking keys out, listing isotope tracking among 'the features that do not work from the Console yet'.",
+        "template_source": "tests/MSDIAL5/MsdialCoreTestApp/Parser/MethodFileTemplate.cs:52",
+        "used_when": "'Tracking isotope label: True', 'Together with alignment: True' and 'Alignment light mode: False'",
+        "statement": "Selects the label of the release's isotope dictionary (0 = 13C, 1 = 15N, 2 = 34S, 3 = 18O, 4 = 13C+15N, 5 = 13C+34S, 6 = 15N+34S, 7 = 13C+15S+34S, 8 = Deuterium). Isotope tracking reads it first, so any other number makes alignment fail with an index error. No effect unless 'Tracking isotope label' is True.",
+        "source": "src/MSDIAL5/MsdialCore/Algorithm/IsotopeTracking.cs:27",
+        "dictionary_source": "src/MSDIAL5/MsdialCore/Parameter/ParameterBase.cs:833"
       },
-      "description": "A whole number; a real number naming a whole number ('5.0') is accepted.",
+      "x-msdial-valid-when-used": {
+        "minimum": 0,
+        "maximum": 8,
+        "source": "src/MSDIAL5/MsdialCore/Parameter/ParameterBase.cs:833"
+      },
+      "description": "A whole number; a real number naming a whole number ('5.0') is accepted. Selects the label of the release's isotope dictionary (0 = 13C, 1 = 15N, 2 = 34S, 3 = 18O, 4 = 13C+15N, 5 = 13C+34S, 6 = 15N+34S, 7 = 13C+15S+34S, 8 = Deuterium). Isotope tracking reads it first, so any other number makes alignment fail with an index error. No effect unless 'Tracking isotope label' is True.",
       "x-msdial-parser": "count",
       "x-msdial-on-invalid": "unusable",
       "x-msdial-target": [

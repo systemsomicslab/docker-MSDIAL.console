@@ -10,15 +10,18 @@ release decides from the method file alone. It reports:
   blank and repeated keys;
 * values the Console records as applied but does not use (the older enum keys keep their
   default without a word), adduct and lipid-class entries it drops, order-dependent lines,
-  and different spellings of one setting where the last line wins;
-* the refusals the run would stop on.
+  different spellings of one setting where the last line wins, and isotope tracking, which
+  the release's template calls unsupported but the release runs;
+* the refusals the run would stop on. Each refusal carries, as console_message, the first line
+  the Console prints for it; the Console stops at the first refusal.
 
 Exit status: 0 the file is fine, 1 warnings (the Console would run, but not necessarily with
 what the file says), 2 the Console would refuse the file (or it cannot be read).
 
 Standard library only (Python 3.8 or later). By default the check emulates the net8 build that
-the Docker image and Galaxy run; --runtime net48 emulates the Windows build. The two differ only
-in non-finite numbers (NaN, Infinity, 1e400): net8 stores them, net48 records them as unusable.
+the Docker image and Galaxy run; --runtime net48 emulates the Windows build. The two differ in
+non-finite numbers (NaN, Infinity, 1e400: net8 stores them, net48 records them as unusable), in
+the path characters .NET Framework refuses, and in a NUL character inside a path.
 """
 
 from __future__ import annotations
@@ -49,9 +52,16 @@ NONFINITE_RE = re.compile(r"[+-]?(?:nan|infinity)", re.IGNORECASE)
 INT_RE = re.compile(r"[+-]?[0-9]+")
 INT32_MIN, INT32_MAX = -2147483648, 2147483647
 
-# AdductIonParser.IonTypeFormatChecker and GetChargeNumber (Common/CommonStandard/Parser/AdductIonParser.cs).
+# AdductIonParser.IonTypeFormatChecker, GetChargeNumber and GetAdductIonXmer
+# (Common/CommonStandard/Parser/AdductIonParser.cs). \d matches any Unicode decimal digit, in .NET
+# as in Python, while int.Parse reads only 0-9.
 ADDUCT_FORMAT_RE = re.compile(r"^\[\d*M\s?[ A-Za-z0-9+-]*\]\.?\d*[+-]\.?$")
 ADDUCT_CHARGE_RE = re.compile(r"](?P<charge>\d+)?[+-]")
+ADDUCT_XMER_RE = re.compile(r"\[(?P<x>\d+)?")
+ASCII_DIGITS_RE = re.compile(r"[0-9]+")
+DOUBLE_MAX = 1.7976931348623157e308
+# The characters NumberStyles.AllowLeadingWhite/AllowTrailingWhite skip.
+NET_NUMBER_WHITE = " \t\n\x0b\x0c\r"
 
 # Storage names the release-specific rules below read. They are checked against the schema so
 # that this script stops on a schema of another release instead of applying the wrong rules.
@@ -97,6 +107,20 @@ RESOLVED_PATH_STORAGES = (
 )
 # Characters .NET Framework 4.8 refuses in Path.GetFullPath (checked with the net48 asset).
 NET48_ILLEGAL_PATH_CHARS = set('"<>|*?') | {chr(c) for c in range(32)}
+# The annotator settings tables are not resolved by ResolvePathFromMethodFile: ReadMspAnnotatorSettings
+# and ReadTextAnnotatorSettings call Path.IsPathRooted on the value as read, which on .NET Framework 4.8
+# refuses only these (no wildcard and no colon check, and no environment expansion that would cut the
+# value at a NUL). Checked with the net48 asset.
+NET48_ILLEGAL_ROOTED_CHARS = set('"<>|') | {chr(c) for c in range(32)}
+ANNOTATOR_SETTINGS_STORAGES = ("Console.MspAnnotatorSettingsFilePath", "Console.TextAnnotatorSettingsFilePath")
+ISOTOPE_TRACKING_STORAGES = {
+    "tracking": "TrackingIsotopeLabels",
+    "fully_labeled_set": "SetFullyLabeledReferenceFile",
+    "non_labeled_id": "NonLabeledReferenceID",
+    "fully_labeled_id": "FullyLabeledReferenceID",
+    "dictionary_id": "IsotopeTrackingDictionary.SelectedID",
+}
+LIGHT_MODE_STORAGE = "Console.AlignmentLightMode"
 
 
 def float32(x: float) -> float:
@@ -122,6 +146,45 @@ def net_trim_start(s: str) -> str:
     while start < len(s) and s[start] in NET_WHITESPACE:
         start += 1
     return s[start:]
+
+
+def net_lower(s: str) -> str:
+    """string.ToLower() of a non-Turkish culture: one character at a time, by the simple case
+    mapping. Python's str.lower() uses the full mapping instead, which turns a capital I with dot
+    above (U+0130) into two characters and lower-cases a final capital sigma by context; .NET maps
+    U+0130 to 'i' and every capital sigma to the medial small sigma (U+03C3)."""
+    out = []
+    for c in s:
+        low = c.lower()
+        out.append(low if len(low) == 1 else ("i" if c == "\u0130" else c))
+    return "".join(out)
+
+
+def ordinal_fold(s: str) -> str:
+    """The key of StringComparer.OrdinalIgnoreCase: simple upper-case mapping, one character at
+    a time. The key record counts repeats with it, so 'Ion mode' written with U+0130 for the 'I'
+    (which ToLower turns into 'ion mode') is a different spelling from 'Ion mode' there."""
+    out = []
+    for c in s:
+        up = c.upper()
+        out.append(up if len(up) == 1 else c)
+    return "".join(out)
+
+
+def number_text(text: str) -> str:
+    """What .NET number parsing reads of a value: optional leading and trailing ASCII white space,
+    and any NUL characters at the very end (Number.TrailingZeros), which .NET accepts too."""
+    return text.rstrip("\x00").strip(NET_NUMBER_WHITE)
+
+
+class ReaderException(Exception):
+    """An exception the release's reader throws on a line: the Console stops with its message and
+    writes no key record."""
+
+    def __init__(self, messages: dict, reason: str):
+        super().__init__(reason)
+        self.messages = messages  # runtime -> Exception.Message
+        self.reason = reason
 
 
 # ---------------------------------------------------------------------------------------------
@@ -191,15 +254,19 @@ def parse_double(text: str, runtime: str = "net8"):
     The LC-MS number arms pass the lower-cased value. .NET 8 reads 'nan' and 'infinity' in any
     case and reads an overflow (1e400) as Infinity; .NET Framework 4.8 accepts only the exact
     symbols 'NaN' and 'Infinity', which lower-casing has already destroyed, and fails on
-    overflow. So on net48 no non-finite value ever reaches a parameter."""
-    t = net_trim(text)
-    if FLOAT_RE.fullmatch(t):
-        v = float(t)
+    overflow. So on net48 no non-finite value ever reaches a parameter.
+
+    Both builds accept NUL characters after a number ('0.2\\0'), as .NET number parsing does;
+    the symbols NaN and Infinity are compared after string.Trim(), which leaves a NUL in place."""
+    n = number_text(text)
+    if FLOAT_RE.fullmatch(n):
+        v = float(n)
         if runtime == "net48" and math.isinf(v):
             return None
         return v
     if runtime == "net48":
         return None
+    t = net_trim(text)
     if NONFINITE_RE.fullmatch(t):
         body = t.lstrip("+-").lower()
         if body == "nan":
@@ -209,8 +276,10 @@ def parse_double(text: str, runtime: str = "net8"):
 
 
 def parse_int32(text: str):
-    t = net_trim(text)
-    if INT_RE.fullmatch(t):
+    """int.TryParse with NumberStyles.Integer: ASCII digits, an optional sign, ASCII white space
+    around them and NUL characters at the end."""
+    t = number_text(text)
+    if INT_RE.fullmatch(t) and len(t.lstrip("+-").lstrip("0")) <= 10:
         v = int(t)
         if INT32_MIN <= v <= INT32_MAX:
             return v
@@ -241,7 +310,7 @@ def enum_try_parse(text: str, names, values):
     result = 0
     for part in t.split(","):
         p = net_trim(part)
-        match = [v for n, v in zip(names, values) if n.lower() == p.lower()]
+        match = [v for n, v in zip(names, values) if ordinal_fold(n) == ordinal_fold(p)]
         if not p or not match:
             return None
         result |= match[0]
@@ -255,6 +324,38 @@ def adduct_format_ok(adduct: str) -> bool:
 def adduct_polarity(adduct: str):
     tail = adduct.split("]", 1)[1] if "]" in adduct else ""
     return "Positive" if "+" in tail else "Negative"
+
+
+def check_adduct_numbers(adduct: str, runtime: str) -> None:
+    """AdductIon.GetAdductIonCore after the format check passed: GetChargeNumber and
+    GetAdductIonXmer read their digits with int.Parse, and CalculateAccurateMassAndIsotopeRatio
+    reads the multiplier in front of each added or removed group with double.Parse. Raises
+    ReaderException where the release throws."""
+    def int_parse(digits: str, what: str) -> None:
+        if not ASCII_DIGITS_RE.fullmatch(digits):
+            raise ReaderException({"net8": f"The input string '{digits}' was not in a correct format.",
+                                   "net48": "Input string was not in a correct format."},
+                                  f"the {what} '{digits}' of '{adduct}' is not written in the digits 0-9")
+        significant = digits.lstrip("0") or "0"
+        if len(significant) > 10 or int(significant) > INT32_MAX:
+            message = "Value was either too large or too small for an Int32."
+            raise ReaderException({"net8": message, "net48": message},
+                                  f"the {what} {digits} of '{adduct}' is larger than 2147483647")
+
+    charge = ADDUCT_CHARGE_RE.search(adduct)
+    if charge and charge.group("charge"):
+        int_parse(charge.group("charge"), "charge")
+    xmer = ADDUCT_XMER_RE.match(adduct)
+    if xmer and xmer.group("x"):
+        int_parse(xmer.group("x"), "multimer count")
+    if runtime != "net48":
+        return  # .NET 8 reads an overflowing multiplier as Infinity; .NET Framework throws.
+    content = adduct.split("[", 1)[1].split("]", 1)[0].strip()
+    for group in re.split(r"[+-]", content)[1:]:
+        digits = re.match(r"[0-9]*", group).group(0)
+        if digits and float(digits) > DOUBLE_MAX:
+            raise ReaderException({"net48": "Value was either too large or too small for a Double."},
+                                  f"the multiplier {digits[:12]}... in '{adduct}' is too large for a Double")
 
 
 def parse_value(prop: dict, text: str, runtime: str = "net8") -> Parsed:
@@ -279,27 +380,28 @@ def parse_value(prop: dict, text: str, runtime: str = "net8") -> Parsed:
         v = parse_int32(text)
         return Parsed("unusable") if v is None else Parsed("applied", v)
     if kind == "boolean":
-        low = text.lower()
-        if low in ("true", "false"):
-            return Parsed("applied", low == "true")
+        # TrueOrFalse: string.Equals(value, "true", StringComparison.OrdinalIgnoreCase)
+        folded = ordinal_fold(net_lower(text))
+        if folded in ("TRUE", "FALSE"):
+            return Parsed("applied", folded == "TRUE")
         return Parsed("unusable")
     if kind == "auto-or-boolean":
-        low = text.lower()
-        if low == "auto":
+        folded = ordinal_fold(net_lower(text))
+        if folded == "AUTO":
             return Parsed("applied", "Auto")
-        if low in ("true", "false"):
-            return Parsed("applied", low == "true")
+        if folded in ("TRUE", "FALSE"):
+            return Parsed("applied", folded == "TRUE")
         return Parsed("unusable")
     if kind in ("named-enum", "anchor-mode"):
         t = text.replace("_", "").replace(" ", "") if kind == "anchor-mode" else text
         t = net_trim(t)
         for name in prop["enum"]:
-            if name.lower() == t.lower():
+            if ordinal_fold(name) == ordinal_fold(t):
                 return Parsed("applied", name)
         return Parsed("unusable")
     if kind == "legacy-enum":
         spellings = prop["x-msdial-accepted-spellings"]
-        probe = text if prop["x-msdial-case-sensitive-values"] else text.lower()
+        probe = text if prop["x-msdial-case-sensitive-values"] else net_lower(text)
         if probe in spellings:
             return Parsed("applied", prop["enum"][spellings.index(probe)])
         return Parsed("ignored", text)
@@ -309,7 +411,7 @@ def parse_value(prop: dict, text: str, runtime: str = "net8") -> Parsed:
         values = [int(k) for k in codes]
         v = enum_try_parse(text, names, values)
         defined = v is not None and str(v) in codes
-        form = "integer code" if INT_RE.fullmatch(net_trim(text)) else ("combined names" if "," in text else None)
+        form = "integer code" if INT_RE.fullmatch(number_text(text)) else ("combined names" if "," in text else None)
         if kind == "enum-tryparse-defined":
             if not defined:
                 return Parsed("unusable")
@@ -323,7 +425,11 @@ def parse_value(prop: dict, text: str, runtime: str = "net8") -> Parsed:
         kept, dropped = [], []
         for entry in text.split(","):
             e = net_trim(entry)
-            (kept if adduct_format_ok(e) else dropped).append(e)
+            if adduct_format_ok(e):
+                check_adduct_numbers(e, runtime)
+                kept.append(e)
+            else:
+                dropped.append(e)
         if not kept:
             return Parsed("unusable", dropped=dropped)
         return Parsed("applied", ",".join(kept), dropped=dropped)
@@ -344,6 +450,13 @@ def parse_value(prop: dict, text: str, runtime: str = "net8") -> Parsed:
             return Parsed("unusable")
         return Parsed("applied", text)
     if kind == "lipid-class-list":
+        # The arm builds an adduct for every entry whose class is an LbmClass name; the entries are
+        # checked against the queries after the whole file is read (see check()).
+        class_names = set(prop.get("x-msdial-lbm-class-names", []))
+        for entry in text.split(";"):
+            parts = entry.split(" ")
+            if len(parts) >= 2 and parts[0] in class_names and adduct_format_ok(parts[1]):
+                check_adduct_numbers(parts[1], runtime)
         return Parsed("applied", text)
     if kind == "text":
         return Parsed("applied", text)
@@ -418,9 +531,15 @@ class Report:
         self.effective = {}
         self.encoding = None
         self.runtime = "net8"
+        # False when the reader throws before the key record is written (see ReaderException).
+        self.record_written = True
 
-    def add(self, level, code, message, line=None, key=None, source=None):
-        self.findings.append({"level": level, "code": code, "line": line, "key": key, "message": message, "source": source})
+    def add(self, level, code, message, line=None, key=None, source=None, console=None):
+        """console: for a refusal, the first line the Console prints for it, exactly (None when
+        this check cannot know it, for example a message that names a file the check never opens)."""
+        # A value may hold control characters (a NUL, a tab): the message shows them as escapes.
+        self.findings.append({"level": level, "code": code, "line": line, "key": key, "message": shown(message), "source": source,
+                              "console_message": console})
 
     @property
     def exit_code(self):
@@ -453,13 +572,14 @@ def storage_value_for(prop, value):
 
 def check(path: Path, schema: dict, check_paths: bool = False, runtime: str = "net8") -> Report:
     """runtime: net8 (Linux build, the Docker image and Galaxy; the default) or net48 (the
-    Windows build). They differ in reading non-finite numbers and in the path characters
-    .NET Framework refuses."""
+    Windows build). They differ in reading non-finite numbers, in the path characters
+    .NET Framework refuses and in a NUL character inside a path."""
     report = Report(path, schema)
     report.runtime = runtime
     props = schema["properties"]
     storages = {t for p in props.values() for t in p.get("x-msdial-target", [])}
-    missing = [s for s in list(S.values()) + list(RESOLVED_PATH_STORAGES) if s not in storages]
+    rule_storages = list(S.values()) + list(RESOLVED_PATH_STORAGES) + list(ANNOTATOR_SETTINGS_STORAGES) + list(ISOTOPE_TRACKING_STORAGES.values()) + [LIGHT_MODE_STORAGE]
+    missing = [s for s in rule_storages if s not in storages]
     if missing:
         raise SystemExit(f"validate_method: the schema lacks {missing}; it is not the 5.5.261105 LC-MS schema this script's rules are written for")
 
@@ -483,7 +603,7 @@ def check(path: Path, schema: dict, check_paths: bool = False, runtime: str = "n
     effective = dict(defaults)
     effective.setdefault(S["is_private"], False)
 
-    occurrences = {}   # spelling (lower) -> {"key": first spelling, "lines": n, "used": value}
+    occurrences = {}   # spelling (OrdinalIgnoreCase) -> {"key": first spelling, "lines": n, "used": value}
     order = []
     applied_lines = {}  # storage -> list of (line, spelling, value, storage_value)
     lipid_lines = []
@@ -501,11 +621,13 @@ def check(path: Path, schema: dict, check_paths: bool = False, runtime: str = "n
                     report.add("warning", "no-separator", f"the line '{stripped}' has neither ':' nor '='; the Console skips it without a word", number)
             continue
         key, value = field
-        low = key.lower()
-        occ = occurrences.get(low)
+        # The readers switch on key.ToLower(); the key record counts repeats with OrdinalIgnoreCase.
+        low = net_lower(key)
+        fold = ordinal_fold(key)
+        occ = occurrences.get(fold)
         if occ is None:
-            occ = occurrences[low] = {"key": key, "lines": 0, "used": None, "line_numbers": []}
-            order.append(low)
+            occ = occurrences[fold] = {"key": key, "lines": 0, "used": None, "line_numbers": []}
+            order.append(fold)
         occ["lines"] += 1
         occ["line_numbers"].append(number)
         if value == "":
@@ -525,7 +647,23 @@ def check(path: Path, schema: dict, check_paths: bool = False, runtime: str = "n
             continue
         if low != canonical:
             report.add("info", "alias", f"'{key}' is an older spelling of '{prop['title']}'; it works, but the template writes '{prop['title']}'", number, key)
-        parsed = parse_value(prop, value, runtime)
+        try:
+            parsed = parse_value(prop, value, runtime)
+        except ReaderException as error:
+            # The reader throws out of ReadForLcmsParameter: the Console prints the exception,
+            # writes no key record and exits. The rest of the file is still checked here, so that
+            # it can be fixed in one pass, but the Console never reads it.
+            first = report.record_written
+            report.record_written = False
+            if first:
+                rule = next((r for r in schema.get("x-msdial-refusals", []) if r["id"] == "reader-exception"), {})
+                report.add("refusal", "reader-exception",
+                           f"'{key}: {value}' stops the reader: {error.reason}. The Console exits with the exception's message and writes no key record",
+                           number, key, rule.get("source"), console=error.messages[runtime])
+            else:
+                report.add("warning", "reader-exception-also",
+                           f"'{key}: {value}' would also stop the reader once the earlier line is fixed: {error.reason}", number, key)
+            continue
         src = prop.get("x-msdial-source")
         hint = " (text after a value is part of the value: comments go on their own line)" if re.search(r"\s#", value) else ""
         if parsed.outcome == "unusable":
@@ -602,7 +740,7 @@ def check(path: Path, schema: dict, check_paths: bool = False, runtime: str = "n
 
     # different spellings of one setting
     for storage, entries in applied_lines.items():
-        spellings = {e[1].lower() for e in entries}
+        spellings = {ordinal_fold(e[1]) for e in entries}
         if len(spellings) > 1:
             values = {json.dumps(e[3]) for e in entries}
             last = entries[-1]
@@ -661,6 +799,8 @@ def check(path: Path, schema: dict, check_paths: bool = False, runtime: str = "n
         if other:
             report.add("warning", "adduct-polarity", f"'Searched adduct ions' lists {', '.join(other)}, which are not {effective[S['ion_mode']]} adducts; the Console does not check adduct polarity against Ion mode", number, key)
 
+    check_isotope_tracking(report, schema, effective, applied_lines)
+
     report.effective = effective
     apply_refusals(report, schema, occurrences, effective, preview_unusable, runtime)
     if check_paths:
@@ -668,9 +808,21 @@ def check(path: Path, schema: dict, check_paths: bool = False, runtime: str = "n
     return report
 
 
+def shown(value: str) -> str:
+    """A value as a message shows it: control characters such as NUL written as escapes."""
+    return "".join(c if ord(c) >= 32 else f"\\x{ord(c):02x}" for c in value)
+
+
 def net48_path_error(value: str):
-    """The exception .NET Framework's ResolvePathFromMethodFile raises for this path, or None."""
-    expanded = re.sub(r"%([^%]+)%", lambda m: os.environ.get(m.group(1), m.group(0)), net_trim(value))
+    """The exception .NET Framework's ResolvePathFromMethodFile raises for this path, or None.
+
+    It expands environment variables in the trimmed path with Environment.ExpandEnvironmentVariables,
+    which on .NET Framework goes through the Win32 ExpandEnvironmentStrings and so ends the path at
+    the first NUL character; then it calls Path.IsPathRooted and Path.GetFullPath."""
+    truncated = net_trim(value).split("\x00", 1)[0]
+    expanded = re.sub(r"%([^%]+)%", lambda m: os.environ.get(m.group(1), m.group(0)), truncated)
+    if expanded == "":
+        return "The path is not of a legal form."  # Path.GetFullPath("") of the working-directory candidate
     if expanded.startswith("\\\\?\\"):
         return None  # an extended-length path is passed through
     if any(c in NET48_ILLEGAL_PATH_CHARS for c in expanded):
@@ -681,42 +833,110 @@ def net48_path_error(value: str):
     return None
 
 
+def check_isotope_tracking(report, schema, eff, applied_lines):
+    """Isotope tracking: the release's template leaves it out as not working from the Console, but
+    the release runs it in the (non-light) alignment. The schema's x-msdial-effect says how."""
+    st = ISOTOPE_TRACKING_STORAGES
+    props = {p["x-msdial-target"][0]: p for p in schema["properties"].values() if "$ref" not in p and p.get("x-msdial-target")}
+
+    def last(storage):
+        lines = applied_lines.get(storage)
+        return lines[-1] if lines else None
+
+    tracking = eff.get(st["tracking"]) is True
+    if not tracking:
+        for name in ("fully_labeled_set", "non_labeled_id", "fully_labeled_id", "dictionary_id"):
+            entry = last(st[name])
+            if entry and entry[3] != props[st[name]].get("default"):
+                report.add("warning", "isotope-tracking-off", f"'{entry[1]}: {entry[2]}' has no effect while 'Tracking isotope label' is not True", entry[0], entry[1],
+                           props[st[name]].get("x-msdial-effect", {}).get("source"))
+        return
+    number, key, value, _ = last(st["tracking"])
+    effect = props[st["tracking"]].get("x-msdial-effect", {})
+    if eff.get(S["together"]) is not True:
+        report.add("warning", "isotope-tracking-not-run", f"'{key}: {value}' has no effect: isotope tracking runs in the alignment, and 'Together with alignment' is False", number, key, effect.get("source"))
+        return
+    if eff.get(LIGHT_MODE_STORAGE) is True:
+        report.add("warning", "isotope-tracking-not-run", f"'{key}: {value}' has no effect: 'Alignment light mode: True' aligns without isotope tracking", number, key, effect.get("source"))
+        return
+    report.add("warning", "isotope-tracking", f"'{key}: {value}': {effect.get('statement')}", number, key, effect.get("source"))
+    dictionary = props[st["dictionary_id"]]
+    valid = dictionary.get("x-msdial-valid-when-used", {})
+    sid = eff.get(st["dictionary_id"])
+    if valid and not (valid["minimum"] <= sid <= valid["maximum"]):
+        entry = last(st["dictionary_id"]) or (None, dictionary["title"], sid, sid)
+        report.add("warning", "isotope-tracking-id", f"'{dictionary['title']}: {sid}' names no element of the release's isotope dictionary ({valid['minimum']} to {valid['maximum']}); alignment fails with an index error before any spot is tracked",
+                   entry[0], entry[1], dictionary.get("x-msdial-effect", {}).get("source"))
+    references = [("non_labeled_id", True), ("fully_labeled_id", eff.get(st["fully_labeled_set"]) is True)]
+    for name, used in references:
+        prop = props[st[name]]
+        rid = eff.get(st[name])
+        if used and rid < 0:
+            entry = last(st[name]) or (None, prop["title"], rid, rid)
+            report.add("warning", "isotope-tracking-id", f"'{prop['title']}: {rid}' names no analysis file; alignment can fail with an index error", entry[0], entry[1],
+                       prop.get("x-msdial-effect", {}).get("source"))
+    report.add("info", "isotope-tracking-files", "'Non labeled reference ID'" + (" and 'Fully labeled reference ID'" if eff.get(st["fully_labeled_set"]) is True else "")
+               + " must be below the number of analysis files (0 is the first file the run reads); this check cannot see the files", number, key)
+
+
 def apply_refusals(report, schema, occurrences, eff, preview_unusable, runtime):
     refusals = {r["id"]: r for r in schema.get("x-msdial-refusals", [])}
+    seen = set()
 
     def used(key):
-        occ = occurrences.get(key)
+        occ = occurrences.get(ordinal_fold(key))
         return occ["used"] if occ else None
 
-    def refuse(rid, message, line=None):
-        report.add("refusal", rid, message, line, None, refusals.get(rid, {}).get("source"))
+    def refuse(rid, message, line=None, console=None, once=False, also=None):
+        """console: the first line the Console prints; the message is used when it is None.
+        once: the Console reports only the first failure of this rule; later ones are warnings."""
+        if once and rid in seen:
+            report.add("warning", f"{rid}-also", also or message, line, None, refusals.get(rid, {}).get("source"))
+            return
+        seen.add(rid)
+        report.add("refusal", rid, message, line, None, refusals.get(rid, {}).get("source"), console=message if console is None else console)
 
-    # 1. BlankFilteringConflict, raised when the key record is written
+    # 1. BlankFilteringConflict, raised when the key record is written: "Method file 'NAME': ..."
+    def blank_conflict(text):
+        refuse("blank-filtering-conflict", f"Method file '{report.path.name}': {text}")
+
     mode, fold = used(BLANK_FILTERING_KEY), used(FOLD_CHANGE_KEY)
     smax, savg = used(SAMPLE_MAX_KEY), used(SAMPLE_AVERAGE_KEY)
     if smax is not None and savg is not None:
-        refuse("blank-filtering-conflict", f"'Sample max / blank average: {smax}' and 'Sample average / blank average: {savg}' choose different blank filtering comparisons. Write only one of them.")
+        blank_conflict(f"'Sample max / blank average: {smax}' and 'Sample average / blank average: {savg}' choose different blank filtering comparisons. Write only one of them.")
     elif smax is not None or savg is not None:
         skey, sval, smode = ("Sample max / blank average", smax, "SampleMaxOverBlankAve") if smax is not None else ("Sample average / blank average", savg, "SampleAveOverBlankAve")
         bf_prop = canonical_prop(schema, BLANK_FILTERING_KEY)[1]
         meaning = f"'{skey}: {sval}' is shorthand for 'Blank filtering: {smode}' with 'Fold change for blank filtering: {sval}'"
         if mode is not None and parse_value(bf_prop, mode).value != smode:
-            refuse("blank-filtering-conflict", f"'Blank filtering: {mode}' and '{skey}: {sval}' choose different blank filtering comparisons; {meaning}. Remove one of them.")
+            blank_conflict(f"'Blank filtering: {mode}' and '{skey}: {sval}' choose different blank filtering comparisons; {meaning}. Remove one of them.")
         elif fold is not None and float32(parse_double(fold)) != float32(parse_double(sval)):
-            refuse("blank-filtering-conflict", f"'Fold change for blank filtering: {fold}' and '{skey}: {sval}' set different fold changes; {meaning}. Remove one of them.")
-    # 2. ResolveFilePaths, still in the reader: .NET Framework refuses some paths outright
+            blank_conflict(f"'Fold change for blank filtering: {fold}' and '{skey}: {sval}' set different fold changes; {meaning}. Remove one of them.")
+    # 2. ResolveFilePaths, still in the reader. It stops at the first path it cannot resolve.
     for storage in RESOLVED_PATH_STORAGES:
         value = eff.get(storage)
-        error = net48_path_error(value) if value else None
-        if not error:
+        if not value:
             continue
         title = next(p["title"] for p in schema["properties"].values() if p.get("x-msdial-target") == [storage])
+        source = refusals.get("illegal-path-characters", {}).get("source")
+        if runtime == "net8" and "\x00" in value:
+            report.add("warning", "nul-in-path",
+                       f"'{title}: {shown(value)}' holds a NUL character. The Windows builds read the path only up to it, and stop the run when nothing comes before it. On Linux, .NET is expected to stop the "
+                       "run while the reader resolves the library paths ('Null character in path.'); that is inferred from the .NET runtime, not observed with this release",
+                       None, None, source)
+            continue
+        error = net48_path_error(value)
+        if not error:
+            if runtime == "net48" and "\x00" in value:
+                report.add("warning", "nul-in-path", f"'{title}: {shown(value)}' holds a NUL character; the Windows build reads the path only up to it: '{shown(value.split(chr(0), 1)[0])}'", None, None, source)
+            continue
         if runtime == "net48":
-            refuse("illegal-path-characters", f"'{title}: {value}' stops the Windows build while it resolves the library paths: {error}")
+            refuse("illegal-path-characters", f"'{title}: {shown(value)}' stops the Windows build while it resolves the library paths: {error}", console=error, once=True,
+                   also=f"'{title}: {shown(value)}' would also stop the Windows build once the earlier path is fixed: {error}")
         else:
             report.add("warning", "illegal-path-characters",
-                       f"'{title}: {value}': the Windows net48 build refuses this path ('{error}'); the net8 build accepts it and then finds no such file",
-                       None, None, refusals.get("illegal-path-characters", {}).get("source"))
+                       f"'{title}: {shown(value)}': the Windows net48 build refuses this path ('{error}'); the net8 build accepts it and then finds no such file",
+                       None, None, source)
     # 3-9. LcmsProcess.Run, in its order and with its messages
     auto = eff.get(S["auto_execute"]) is True
     if auto and eff.get(S["rtc_execute"]) is True:
@@ -728,24 +948,29 @@ def apply_refusals(report, schema, occurrences, eff, preview_unusable, runtime):
     if eff.get(S["preview_only"]) is True and not auto:
         refuse("preview-only-needs-execute", "Automatic RT correction preview only requires Execute automatic RT correction for alignment: True.")
     if auto:
-        # AutomaticAlignmentRetentionTimeCorrection.ValidateParameter: the first failing check is reported.
+        # AutomaticAlignmentRetentionTimeCorrection.ValidateParameter throws an
+        # ArgumentOutOfRangeException at the first failing check, in this order. Its message is the
+        # text below, then " (Parameter 'NAME')" on .NET 8 or a line "Parameter name: NAME" on .NET
+        # Framework, then a line "Actual value was VALUE.".
         v = eff
         checks = (
-            (v[S["ms1_alignment_tolerance"]] > 0, "The MS1 tolerance for alignment must be positive."),
-            (v[S["auto_rt_bin"]] > 0, "The RT bin width must be positive."),
-            (v[S["auto_match_rt"]] > 0, "The match RT tolerance must be positive."),
-            (v[S["auto_min_anchors"]] >= 2, "The minimum anchor count must be 2 or more: a map needs two anchors."),
-            (v[S["auto_max_anchors"]] >= v[S["auto_min_anchors"]], "The maximum anchor count must not be below the minimum anchor count."),
-            (0 <= v[S["auto_intensity_q"]] <= 1, "The intensity quantile must be between 0 and 1."),
-            (0 <= v[S["auto_width_q"]] <= 1, "The maximum peak width quantile must be between 0 and 1."),
-            (0 <= v[S["auto_coverage"]] <= 1, "The minimum sample coverage must be between 0 and 1."),
-            (0 <= v[S["auto_centrality"]] <= 1, "The reference centrality weight must be between 0 and 1."),
-            (v[S["auto_local_window"]] >= 0, "The local support RT window must be 0 or more."),
-            (0 <= v[S["auto_anchor_rt_weight"]] <= 1, "The anchor peak selection RT weight must be between 0 and 1."),
+            (v[S["ms1_alignment_tolerance"]] > 0, "mzTolerance", "The MS1 tolerance for alignment must be positive."),
+            (v[S["auto_rt_bin"]] > 0, "RtBinWidth", "The RT bin width must be positive."),
+            (v[S["auto_match_rt"]] > 0, "MatchRtTolerance", "The match RT tolerance must be positive."),
+            (v[S["auto_min_anchors"]] >= 2, "MinimumAnchorCount", "The minimum anchor count must be 2 or more: a map needs two anchors."),
+            (v[S["auto_max_anchors"]] >= v[S["auto_min_anchors"]], "MaximumAnchorCount", "The maximum anchor count must not be below the minimum anchor count."),
+            (0 <= v[S["auto_intensity_q"]] <= 1, "IntensityQuantile", "The intensity quantile must be between 0 and 1."),
+            (0 <= v[S["auto_width_q"]] <= 1, "MaximumPeakWidthQuantile", "The maximum peak width quantile must be between 0 and 1."),
+            (0 <= v[S["auto_coverage"]] <= 1, "MinimumSampleCoverage", "The minimum sample coverage must be between 0 and 1."),
+            (0 <= v[S["auto_centrality"]] <= 1, "ReferenceCentralityWeight", "The reference centrality weight must be between 0 and 1."),
+            (v[S["auto_local_window"]] >= 0, "LocalSupportRtWindow", "The local support RT window must be 0 or more."),
+            (0 <= v[S["auto_anchor_rt_weight"]] <= 1, "AnchorPeakSelectionRtWeight", "The anchor peak selection RT weight must be between 0 and 1."),
         )
-        for passed, message in checks:  # NaN fails every check, as in C#
+        for passed, name, message in checks:  # NaN fails every check, as in C#
             if not passed:
-                refuse("automatic-rt-correction-settings", f"Automatic alignment RT correction settings cannot be used: {message}")
+                first_line = f"Automatic alignment RT correction settings cannot be used: {message}" + (f" (Parameter '{name}')" if runtime == "net8" else "")
+                refuse("automatic-rt-correction-settings", f"Automatic alignment RT correction settings cannot be used: {message}", console=first_line, once=True,
+                       also=f"{message} The Console reports only the first failing check; this one fails too and would be reported once the earlier ones are fixed.")
         if eff.get(S["auto_anchor_mode"]) != "Automatic" and not eff.get(S["auto_anchor_library"]):
             refuse("anchor-library-required", "Automatic RT correction anchor library could not be used: Automatic RT correction anchor library file path is required when the anchor mode is UserOnly or Hybrid.")
     if eff.get(S["auto_anchor_library"]) and not (auto and eff.get(S["auto_anchor_mode"]) != "Automatic"):
@@ -755,12 +980,27 @@ def apply_refusals(report, schema, occurrences, eff, preview_unusable, runtime):
         refuse("rt-correction-library-required", "RT correction library could not be used: Compounds library file path for RT correction is required when Execute RT correction is True.")
     if eff.get(S["rtc_execute"]) is not True and eff.get(S["rtc_library"]):
         report.add("warning", "library-not-used", "'Compounds library file path for RT correction' is set but 'Execute RT correction' is False, so the library is not used (the Console prints the same warning).")
+    # 10-11. The annotator settings tables: Path.IsPathRooted on the value as read. The MSP table is
+    # read before the analysis files are listed, the Text table after them; a preview reads neither.
+    if eff.get(S["preview_only"]) is not True:
+        for storage, when in zip(ANNOTATOR_SETTINGS_STORAGES, ("before the analysis files are read", "after the analysis files are listed, before any data are processed")):
+            value = eff.get(storage)
+            if not value or not any(c in NET48_ILLEGAL_ROOTED_CHARS for c in value):
+                continue
+            title = next(p["title"] for p in schema["properties"].values() if p.get("x-msdial-target") == [storage])
+            if runtime == "net48":
+                refuse("annotator-settings-path-characters", f"'{title}: {shown(value)}' stops the Windows build {when}: Illegal characters in path.", console="Illegal characters in path.")
+            else:
+                report.add("warning", "annotator-settings-path-characters",
+                           f"'{title}: {shown(value)}': the Windows net48 build refuses this path ('Illegal characters in path.'); the net8 build accepts it and then finds no such file",
+                           None, None, refusals.get("annotator-settings-path-characters", {}).get("source"))
 
 
 def resolve_path(method_file: Path, value: str, method_folder_only: bool):
-    """ConfigParser.ResolvePathFromMethodFile: the method file's folder, then the working directory.
-    The annotator settings tables are read from the method file's folder only."""
-    expanded = re.sub(r"%([^%]+)%", lambda m: os.environ.get(m.group(1), m.group(0)), value.strip())
+    """ConfigParser.ResolvePathFromMethodFile: environment variables expanded, then the method
+    file's folder, then the working directory. The annotator settings tables are read as written,
+    from the method file's folder only."""
+    expanded = value if method_folder_only else re.sub(r"%([^%]+)%", lambda m: os.environ.get(m.group(1), m.group(0)), value.strip())
     p = Path(expanded)
     if p.is_absolute():
         return [p]
@@ -796,15 +1036,22 @@ def check_library_paths(report, schema, eff):
 def render_text(report: Report, show_info: bool) -> str:
     out = [f"{report.path.name}: MS-DIAL Console {report.schema['x-msdial-release']['version']} ({report.runtime}) LC-MS method file ({report.encoding})"]
     rank = {"refusal": 0, "warning": 1, "info": 2}
-    for f in sorted(report.findings, key=lambda f: (rank[f["level"]], f["line"] or 0)):
+    # Refusals in the order the Console meets them (the first is the one it prints); the rest by line.
+    order = {id(f): i for i, f in enumerate(report.findings)}
+    for f in sorted(report.findings, key=lambda f: (rank[f["level"]], order[id(f)] if f["level"] == "refusal" else f["line"] or 0)):
         if f["level"] == "info" and not show_info:
             continue
         where = f"line {f['line']}" if f["line"] else "file"
         src = f" [{f['source']}]" if f["source"] else ""
         out.append(f"  {f['level'].upper():8} {where:9} {f['code']}: {f['message']}{src}")
+        if f.get("console_message") and f["console_message"] != f["message"]:
+            out.append(f"  {'':8} {'':9} the Console prints: {f['console_message']}")
     k = report.keys
-    out.append(f"  key record (as {report.path.stem}.keys.json will list it): applied {len(k['applied'])}, unrecognised {len(k['unrecognised'])}, "
-               f"unusable {len(k['unusable'])}, blank {len(k['blank'])}, repeated {len(k['repeated'])}")
+    if report.record_written:
+        out.append(f"  key record (as {report.path.stem}.keys.json will list it): applied {len(k['applied'])}, unrecognised {len(k['unrecognised'])}, "
+                   f"unusable {len(k['unusable'])}, blank {len(k['blank'])}, repeated {len(k['repeated'])}")
+    else:
+        out.append(f"  key record: the Console writes no {report.path.stem}.keys.json, because the reader stops first")
     n_ref = sum(1 for f in report.findings if f["level"] == "refusal")
     n_warn = sum(1 for f in report.findings if f["level"] == "warning")
     verdict = {EXIT_OK: "OK", EXIT_WARNINGS: "WARNINGS: the Console would run, but not exactly as the file reads",
@@ -824,13 +1071,16 @@ def main(argv=None) -> int:
     ap.add_argument("method_file", type=Path, nargs="+")
     ap.add_argument("--schema", type=Path, default=DEFAULT_SCHEMA, help="default: %(default)s")
     ap.add_argument("--json", action="store_true", help="print a JSON report")
-    ap.add_argument("--keys-json", action="store_true", help="print only the key record the Console would write (applied, unrecognised, unusable, blank, repeated)")
+    ap.add_argument("--keys-json", action="store_true", help="print only the key record the Console would write (applied, unrecognised, unusable, blank, repeated); null when it writes none")
     ap.add_argument("--instance", action="store_true", help="print the parsed key/value map the schema describes, for an external JSON Schema validator")
-    ap.add_argument("--check-paths", action="store_true", help="also check that the files the method names exist (relative to the method file's folder, then the working directory)")
+    ap.add_argument("--check-paths", action="store_true", help="also check that the files the method names exist (relative library paths beside the method file, then in the working directory; the annotator settings tables beside the method file only)")
     ap.add_argument("--info", action="store_true", help="also print informational notes")
     ap.add_argument("--runtime", choices=("net8", "net48"), default="net8",
-                    help="which build of the release to emulate: net8 (Linux and macOS builds, the Docker image; default) or net48 (the Windows build). They differ only in non-finite numbers")
+                    help="which build of the release to emulate: net8 (Linux and macOS builds, the Docker image; default) or net48 (the Windows build). They differ in non-finite numbers, in the path characters .NET Framework refuses and in a NUL character inside a path")
     args = ap.parse_args(argv)
+    # A method file may hold characters the console's code page lacks: print them as escapes.
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(errors="backslashreplace")
     try:
         schema = json.loads(args.schema.read_text(encoding="utf-8"))
     except (OSError, ValueError) as error:
@@ -842,7 +1092,7 @@ def main(argv=None) -> int:
         report = check(path, schema, args.check_paths, args.runtime)
         worst = max(worst, report.exit_code)
         if args.keys_json:
-            results.append(report.keys)
+            results.append(report.keys if report.record_written else None)
         elif args.instance:
             results.append({k: jsonable(v) for k, v in report.instance.items()})
         elif args.json:
@@ -853,6 +1103,7 @@ def main(argv=None) -> int:
                 "runtime": report.runtime,
                 "encoding": report.encoding,
                 "keys": report.keys,
+                "key_record_written": report.record_written,
                 "findings": report.findings,
                 "exit_code": report.exit_code,
             })

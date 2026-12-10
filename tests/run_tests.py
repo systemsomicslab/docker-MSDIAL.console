@@ -9,8 +9,9 @@ Three kinds of check:
 1. Against the real Console. tests/expected/<name>.console.json holds what MS-DIAL Console
    5.5.261105 itself wrote for tests/methods/<name>.txt (tools/record_console_truth.py): its key
    record and whether it refused the run; tests/expected/net48/ holds the same from the Windows
-   build, checked with --runtime net48. The validator must reproduce the key record exactly,
-   exit 2 exactly when the Console refused, and name the Console's refusal first.
+   build, checked with --runtime net48. The validator must reproduce the key record exactly
+   (or report that the Console writes none), exit 2 exactly when the Console refused, and give,
+   as its first refusal's console_message, exactly the line the Console printed.
 2. Regression. tests/expected/<name>.expect.json lists the exit status and the warnings and
    refusals the validator reports (reviewed by hand; --write-expectations rewrites them).
 3. The schema itself: structure, counts, aliases, the template validating against it, and,
@@ -64,12 +65,18 @@ class AgainstConsole(unittest.TestCase):
             method = METHODS / truth["method_file"]
             with self.subTest(method=method.name, runtime=runtime):
                 report = vm.check(method, schema, runtime=runtime)
-                self.assertEqual(truth["keys"], report.keys, "key record differs from the Console's")
+                if truth["keys"] is None:
+                    self.assertFalse(report.record_written, "the Console wrote no key record")
+                else:
+                    self.assertTrue(report.record_written, "the Console wrote a key record")
+                    self.assertEqual(truth["keys"], report.keys, "key record differs from the Console's")
                 self.assertEqual(truth["refused"], report.exit_code == vm.EXIT_REFUSED, "refusal differs from the Console's")
                 if truth["refused"]:
                     first = next(f for f in report.findings if f["level"] == "refusal")
-                    self.assertTrue(first["message"] in truth["refusal"] or truth["refusal"] in first["message"],
-                                    f"the Console refused with {truth['refusal']!r}; the validator's first refusal is {first['message']!r}")
+                    # The Windows console writes a character outside ASCII as '?'.
+                    shown = "".join(c if ord(c) < 128 else "?" for c in first["console_message"] or "")
+                    self.assertEqual(truth["refusal"], shown,
+                                     f"the Console refused with {truth['refusal']!r}; the validator's first refusal says it prints {first['console_message']!r}")
 
 
 class Regression(unittest.TestCase):
@@ -146,6 +153,8 @@ class LineFormat(unittest.TestCase):
             'a"b.msp': illegal, "a<b": illegal, "a>b": illegal, "a|b": illegal, "a?b": illegal, "a*b": illegal,
             "a\tb": illegal, "???\\x.msp": illegal, r"C:\x\a:b.msp": unsupported, "lib:x": unsupported,
             "x:b.msp": None, r"\\?\C:\x": None, r"C:\libs\x.msp": None, r"lib\x.msp": None, "lib/x.msp": None,
+            # Environment.ExpandEnvironmentVariables ends the path at its first NUL.
+            "lib\x00x.msp": None, "a\x00|b.lbm": None, "a|\x00b": illegal, "\x00x.msp": "The path is not of a legal form.",
         }
         for path, expected in cases.items():
             with self.subTest(path=path):
@@ -164,6 +173,29 @@ class LineFormat(unittest.TestCase):
         self.assertIsNone(vm.parse_count("5.5"))
         self.assertIsNone(vm.parse_int32("2.0"))
         self.assertIsNone(vm.parse_int32("2147483648"))
+        # .NET number parsing accepts NULs after the number and its trailing white space.
+        self.assertEqual(0.2, vm.parse_double("0.2\x00"))
+        self.assertEqual(500, vm.parse_int32("500 \x00\x00"))
+        self.assertIsNone(vm.parse_double("0.2\x00 "))
+        self.assertIsNone(vm.parse_double("nan\x00"))
+
+    def test_key_case(self):
+        """string.ToLower() of the culture for the readers, OrdinalIgnoreCase for repeats, as observed."""
+        self.assertEqual("ion mode", vm.net_lower("İon MODE"))
+        self.assertNotEqual(vm.ordinal_fold("Ion mode"), vm.ordinal_fold("İon mode"))
+        self.assertEqual(vm.ordinal_fold("Ion mode"), vm.ordinal_fold("ion MODE"))
+
+    def test_adduct_numbers(self):
+        """Adducts that pass the format check but stop the reader, as observed."""
+        vm.check_adduct_numbers("[M+H]2147483647+", "net8")
+        for adduct in ("[M+H]2147483648+", "[99999999999M+H]+", "[M+H]٢+"):
+            with self.subTest(adduct=adduct):
+                with self.assertRaises(vm.ReaderException):
+                    vm.check_adduct_numbers(adduct, "net8")
+        huge = "[M+" + "9" * 400 + "H]+"
+        vm.check_adduct_numbers(huge, "net8")
+        with self.assertRaises(vm.ReaderException):
+            vm.check_adduct_numbers(huge, "net48")
 
 
 class Schema(unittest.TestCase):

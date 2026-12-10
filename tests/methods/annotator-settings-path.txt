@@ -1,0 +1,5 @@
+# An MSP annotator settings path with '|'. The Windows net48 build refuses it with
+# 'Illegal characters in path.' just before reading the analysis files; the net8 build
+# looks for the file and, not finding it, goes on without it.
+Ion mode: Positive
+MSP annotator settings file path: settings|msp.tsv

@@ -1,0 +1,6 @@
+# Adducts that pass the release's adduct format check but whose charge or multimer count
+# int.Parse cannot convert. The reader throws on the first of them: the Console prints the
+# exception, writes no key record and exits. The Searched lipid class line is never read.
+Ion mode: Positive
+Searched adduct ions: [M+H]+,[M+H]2147483648+
+Searched lipid class: PC [99999999999M+H]+

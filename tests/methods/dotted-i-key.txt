@@ -1,0 +1,6 @@
+﻿# Keys written with a capital I with dot above (U+0130), in a UTF-8 file with a byte-order mark.
+# The reader lower-cases the key with the current culture, which turns that letter into 'i', so
+# both lines set Ion mode; the key record counts repeats per spelling, so neither is repeated.
+Ion mode: Positive
+İon mode: Negative
+Target omics: Lipidomics

@@ -1,0 +1,28 @@
+{
+  "console": {
+    "label": "MSDIAL.console.v5.5.261105-windows-net48-vendor-unsupported.zip (sha256 b919fe2a269a8bf7a7ef6917e8d31f9e7fd7908ac39f9aedd50b41a95b65f21f), the release's Windows build",
+    "version": [
+      "5.5.261208",
+      "commit b0305d327c9b77816496c8bcc2bfdb7f259f6b97"
+    ]
+  },
+  "method_file": "trailing-nul.txt",
+  "refused": false,
+  "refusal": null,
+  "keys": {
+    "applied": [
+      "Mass slice width",
+      "Minimum peak height",
+      "Number of threads",
+      "Smoothing method",
+      "Ion mode"
+    ],
+    "unrecognised": [],
+    "unusable": [
+      "Exclude after precursor: False\u0000",
+      "Retention time begin: NaN\u0000"
+    ],
+    "blank": [],
+    "repeated": []
+  }
+}

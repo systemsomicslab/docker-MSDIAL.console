@@ -1,0 +1,11 @@
+{
+ "method_file": "dotted-i-key.txt",
+ "exit_code": 1,
+ "findings": [
+  [
+   "warning",
+   "same-setting",
+   5
+  ]
+ ]
+}

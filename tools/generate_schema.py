@@ -42,6 +42,11 @@ RT_CORRECTION_SOURCE = "tests/MSDIAL5/MsdialCoreTestApp/Process/RetentionTimeCor
 COMMON_PROCESS_SOURCE = "tests/MSDIAL5/MsdialCoreTestApp/Process/CommonProcess.cs"
 SEARCH_PARAMETER_SOURCE = "src/Common/CommonStandard/Parameters/MsRefSearchParameterBase.cs"
 ADDUCT_PARSER_SOURCE = "src/Common/CommonStandard/Parser/AdductIonParser.cs"
+ADDUCT_ION_SOURCE = "src/Common/CommonStandard/DataObj/Property/AdductIon.cs"
+PEAK_ALIGNER_SOURCE = "src/MSDIAL5/MsdialCore/Algorithm/Alignment/PeakAligner.cs"
+ISOTOPE_TRACKING_SOURCE = "src/MSDIAL5/MsdialCore/Algorithm/IsotopeTracking.cs"
+PARAMETER_BASE_SOURCE = "src/MSDIAL5/MsdialCore/Parameter/ParameterBase.cs"
+LIGHT_RUNNER_SOURCE = "tests/MSDIAL5/MsdialCoreTestApp/Process/LcmsAlignmentLightRunner.cs"
 
 # Keys of the side readers LcmsProcess calls for itself. They have no parameter property; the
 # reader's fallback is the default.
@@ -69,20 +74,25 @@ TEMPLATE_EFFECTIVE_DEFAULTS = {
     "searched adduct ions": "The parameter object starts with no adducts and peak character estimation falls back to [M+H]+ (Positive) or [M-H]- (Negative); the template writes that fallback. With Ion mode: Negative the default is [M-H]-.",
 }
 
-# Keys whose setting the release's own template says the Console does not use. The citation is
-# the release's own statement; nothing more is claimed.
+# Keys whose setting the release's own template says the Console does not use, and for which no
+# consumer was found in the release's LC-MS processing. The citation is the release's own statement.
+# Isotope tracking is NOT here: the template leaves it out as not working from the Console, but the
+# release runs it (see ISOTOPE_TRACKING_KEYS and isotope_tracking_facts).
 NO_EFFECT_NOTES = {
     "target ce": ("Read into the parameter but consulted by no process in this release, in the words of the release's own template source.", TEMPLATE_SOURCE, "Read into the parameter but consulted by no process yet"),
     "corrdec execute": ("CorrDec does not work from the Console in this release, in the words of the release's own template source, which therefore leaves every CorrDec key out.", TEMPLATE_SOURCE, "isotope tracking, CorrDec, the"),
-    "tracking isotope label": ("Isotope tracking does not work from the Console in this release, in the words of the release's own template source, which therefore leaves the isotope tracking keys out.", TEMPLATE_SOURCE, "isotope tracking, CorrDec, the"),
     "isotope text db file path": ("The isotope text DB does not work from the Console in this release, in the words of the release's own template source.", TEMPLATE_SOURCE, "isotope tracking, CorrDec, the"),
     "compounds library file path for target detection": ("Read and then used by no process, in the words of the release's own template source.", TEMPLATE_SOURCE, "target-detection compound list, which is read and then used by no"),
 }
-# The other CorrDec and isotope tracking keys share the note of their switch.
+# The other CorrDec keys share the note of their switch.
 NO_EFFECT_GROUPS = {
     "corrdec execute": re.compile(r"^corrdec "),
-    "tracking isotope label": re.compile(r"^(set fully labeled reference file|non labeled reference id|fully labeled reference id|isotope tracking dictionary id)$"),
 }
+# The isotope tracking keys. The release's template leaves them out among "the features that do not
+# work from the Console yet", but PeakAligner runs isotope tracking when the switch is on; their
+# x-msdial-effect says what the code does and keeps the template's words as the template's.
+ISOTOPE_TRACKING_KEYS = ("tracking isotope label", "set fully labeled reference file", "non labeled reference id",
+                         "fully labeled reference id", "isotope tracking dictionary id")
 
 # Curated notes, keyed by the lower-case canonical key. Each note is checked against the
 # extracted key set, so a note about a key this release does not have stops the generator.
@@ -91,9 +101,9 @@ NOTES = {
     "acquisition type": "With a CSV as --input, each row's acquisition_type column wins over this key (CommonProcess.SetProjectProperty assigns this key only to files read from a folder). DIA is not a value: write SWATH or AIF.",
     "machine category": "Overwrites the project's machine category without checking it against the command. An lcms method file has no reason to set it to anything but LCMS.",
     "solvent type": "\"Searched lipid class\" resets the solvent type to CH3COONH4 when it is read: write Solvent type AFTER Searched lipid class.",
-    "searched lipid class": "Semicolon-separated entries, each '<LbmClass> <adduct>' separated by exactly one space, for example 'PC [M+H]+;PE [M+H]+'. Reading the key rebuilds the LBM query list from the release's built-in queries of the Ion mode in force at that line, using 'Is private version' as read so far, selects only the listed entries, and resets Solvent type to CH3COONH4. An entry whose class is not an LbmClass name (case-sensitive), whose adduct is malformed, or that has no query for that ion mode is skipped without a word, and a space after ';' makes the class name empty, so that entry is skipped too. The key is always recorded as applied.",
+    "searched lipid class": "Semicolon-separated entries, each '<LbmClass> <adduct>' separated by exactly one space, for example 'PC [M+H]+;PE [M+H]+'. Reading the key rebuilds the LBM query list from the release's built-in queries of the Ion mode in force at that line, using 'Is private version' as read so far, selects only the listed entries, and resets Solvent type to CH3COONH4. An entry whose class is not an LbmClass name (case-sensitive), whose adduct is malformed, or that has no query for that ion mode is skipped without a word, and a space after ';' makes the class name empty, so that entry is skipped too. The key is always recorded as applied. An entry with an LbmClass name and an adduct whose charge or multimer count the release cannot convert stops the reader (x-msdial-refusals: reader-exception).",
     "is private version": "Selects the laboratory-only LBM queries when \"Searched lipid class\" is read after it.",
-    "searched adduct ions": "Comma-separated adduct ions, for example [M+H]+,[M+Na]+. Each entry is trimmed and checked with the release's adduct format check; malformed entries are dropped without a word, and the value is unusable only when no entry is valid. Polarity is not checked against Ion mode.",
+    "searched adduct ions": "Comma-separated adduct ions, for example [M+H]+,[M+Na]+. Each entry is trimmed and checked with the release's adduct format check; malformed entries are dropped without a word, and the value is unusable only when no entry is valid. Polarity is not checked against Ion mode. An entry that passes the format check but whose charge or multimer count the release cannot convert (2147483648 or more, or digits other than 0-9) stops the reader (x-msdial-refusals: reader-exception).",
     "exclude mass list": "Semicolon-separated entries, each an m/z and its tolerance in Da separated by ':' or white space, for example '149:0.5; 207:0.5'. Every entry must be two invariant-culture numbers with m/z >= 0 and tolerance >= 0.0001; one bad entry makes the whole value unusable.",
     "minimum peak height": "A whole number. '500.0' is accepted as 500; '500.5' is unusable.",
     "weighted dot product cutoff for msp-based annotation": "SQUARED scale: 0.6 here means a cosine of 0.775. Writes the same setting as 'Square root of weighted dot product cutoff for MSP-based annotation' (cosine scale); the line read last wins.",
@@ -117,7 +127,8 @@ NOTES = {
     "automatic rt correction anchor library file path": "Required when the anchor mode is UserOnly or Hybrid and automatic RT correction is executed (the run is REFUSED when it is blank or the file is missing).",
     "automatic rt correction preview only": "Any line of this key that is neither True nor False REFUSES the run, even when a later line is usable. True requires 'Execute automatic RT correction for alignment: True'.",
     "lipid rt check": "Auto, True or False in any letter case. Auto runs the check when Target omics is Lipidomics; True does not make it run for another target omics.",
-    "msp annotator settings file path": "A tab-separated table whose usable rows replace 'MSP file path'. Its own columns are outside this schema; some of its values refuse the run.",
+    "msp annotator settings file path": "A tab-separated table whose usable rows replace 'MSP file path'. Its own columns are outside this schema; some of its values refuse the run. Resolved against the method file's folder only, without environment expansion; on the Windows net48 build a double quote, <, >, | or a control character in the path refuses the run.",
+    "text annotator settings file path": "Resolved against the method file's folder only, without environment expansion; on the Windows net48 build a double quote, <, >, | or a control character in the path refuses the run, after the analysis files are listed.",
     "msp file path": "A missing library file is skipped without a word in LC-MS. Relative paths are resolved against the method file's folder, then the working directory.",
     "lbm file path": "A missing library file is skipped without a word in LC-MS. Relative paths are resolved against the method file's folder, then the working directory.",
     "text db file path": "A missing library file is skipped without a word in LC-MS. Relative paths are resolved against the method file's folder, then the working directory.",
@@ -286,6 +297,90 @@ class Source:
         if index < 0:
             raise SystemExit(f"generate_schema: '{snippet}' not found in {self.path}; the release changed, extend the generator")
         return self.cite(index)
+
+
+def isotope_tracking_facts(sources: dict) -> dict:
+    """What the release does with the isotope tracking keys, each statement tied to the source line
+    that shows it. Stops when a line it relies on has moved or changed."""
+    pa, it, pb = sources["PeakAligner"], sources["IsotopeTracking"], sources["ParameterBase"]
+    lp, lr, tm = sources["LcmsProcess"], sources["LightRunner"], sources["MethodFileTemplate"]
+    runs_at = pa.find_line("if (Param.TrackingIsotopeLabels) {")
+    pa.find_line("IsotopeTracking.SetIsotopeTrackingID(container, Param, MspDB, null);")
+    aligner_at = lp.find_line("var aligner = factory.CreatePeakAligner();")
+    if "IsotopeTracking" in lr.code or "TrackingIsotopeLabels" in lr.code:
+        raise SystemExit("generate_schema: the alignment light mode runner now refers to isotope tracking; review isotope_tracking_facts")
+    selected_at = it.find_line("var labelMassDiff = isotopeLabel.IsotopeElements[isotopeLabel.SelectedID].MassDifference;")
+    clears_at = it.find_line("if (spot.RepresentativeFileID != param.NonLabeledReferenceID) {")
+    it.find_line("setDefaultCompoundInformation(spot);")
+    it.find_line("alignmentSpot.MatchResults.ClearResults();")
+    fully_at = it.find_line("if (param.SetFullyLabeledReferenceFile && param.FullyLabeledReferenceID >= 0) {")
+    non_index_at = it.find_line("AlignedPeakProperties[param.NonLabeledReferenceID]")
+    labeled_index_at = it.find_line("AlignedPeakProperties[labeledID]")
+    start = pb.code.index("public class IsotopeTrackingDictionary {")
+    ctor = pb.code.index("public IsotopeTrackingDictionary() {", start)
+    body_end = match_brace(pb.code, pb.code.index("{", ctor))
+    elements = re.findall(r'ElementName = "([^"]+)"', pb.text[ctor:body_end])
+    if not elements:
+        raise SystemExit("generate_schema: no isotope dictionary elements found in ParameterBase.cs")
+    dictionary_at = pb.cite(ctor)
+    template_at = tm.find_line("isotope tracking, CorrDec, the")
+    template_words = ("The release's template leaves the isotope tracking keys out, listing isotope tracking among "
+                      "'the features that do not work from the Console yet'.")
+    listed = ", ".join(f"{i} = {name}" for i, name in enumerate(elements))
+    last = len(elements) - 1
+    common = OrderedDict([("read_but_unused", False), ("template_statement", template_words), ("template_source", template_at)])
+
+    def effect(used_when, statement, source, **extra):
+        e = OrderedDict(common)
+        e["used_when"] = used_when
+        e["statement"] = statement
+        e["source"] = source
+        e.update(extra)
+        return e
+
+    when_tracking = "'Tracking isotope label: True', 'Together with alignment: True' and 'Alignment light mode: False'"
+    when_fully = "'Tracking isotope label: True', 'Set fully labeled reference file: True', 'Together with alignment: True' and 'Alignment light mode: False'"
+    return {
+        "tracking isotope label": effect(
+            "'Together with alignment: True' and 'Alignment light mode: False' (both the default)",
+            "The release runs isotope tracking although its template calls it unsupported: when the run aligns "
+            f"without Alignment light mode, the aligner ({aligner_at}) tracks isotope labels on the aligned spots before they "
+            f"are saved and exported ({runs_at}). Tracking clears the annotation of every aligned spot whose representative "
+            f"file is not the one 'Non labeled reference ID' names ({clears_at}) and assigns each spot an isotope parent and "
+            f"label count. An 'Isotope tracking dictionary ID' outside 0 to {last} makes alignment fail with an index error, "
+            "and so can a reference ID that names no analysis file. Alignment light mode does not run it.",
+            runs_at),
+        "set fully labeled reference file": effect(
+            when_tracking,
+            "Makes isotope tracking also read the peaks of the file 'Fully labeled reference ID' names. No effect unless "
+            "'Tracking isotope label' is True.",
+            fully_at),
+        "non labeled reference id": effect(
+            when_tracking,
+            "The analysis file without label, as its index in the order the run reads the files (0 is the first). Isotope "
+            "tracking keeps annotations only for spots this file represents and reads its peaks; an index that names no "
+            "analysis file can make alignment fail with an index error. No effect unless 'Tracking isotope label' is True.",
+            clears_at,
+            index_used_at=non_index_at),
+        "fully labeled reference id": effect(
+            when_fully,
+            "The fully labelled analysis file, as its index in the order the run reads the files (0 is the first); an "
+            "index that names no analysis file can make alignment fail with an index error. No effect unless 'Tracking "
+            "isotope label' and 'Set fully labeled reference file' are True.",
+            fully_at,
+            index_used_at=labeled_index_at),
+        "isotope tracking dictionary id": effect(
+            when_tracking,
+            f"Selects the label of the release's isotope dictionary ({listed}). Isotope tracking reads it first, so any "
+            "other number makes alignment fail with an index error. No effect unless 'Tracking isotope label' is True.",
+            selected_at,
+            dictionary_source=dictionary_at),
+        "_valid": {
+            "isotope tracking dictionary id": OrderedDict([("minimum", 0), ("maximum", last), ("source", dictionary_at)]),
+            "non labeled reference id": OrderedDict([("minimum", 0), ("below", "the number of analysis files")]),
+            "fully labeled reference id": OrderedDict([("minimum", 0), ("below", "the number of analysis files")]),
+        },
+    }
 
 
 # ---------------------------------------------------------------------------------------------
@@ -608,9 +703,10 @@ def build_schema(arms: list[Arm], meta: dict, template_text: str, dump: dict, so
     for k in tmpl:
         if k not in arm_of:
             raise SystemExit(f"generate_schema: the template writes '{k}', which the LC-MS reader does not recognise")
-    for key in list(NOTES) + list(NO_EFFECT_NOTES) + list(TEMPLATE_EFFECTIVE_DEFAULTS):
+    for key in list(NOTES) + list(NO_EFFECT_NOTES) + list(TEMPLATE_EFFECTIVE_DEFAULTS) + list(ISOTOPE_TRACKING_KEYS):
         if key not in arm_of:
             raise SystemExit(f"generate_schema: curated note for '{key}', which this release does not have")
+    isotope = isotope_tracking_facts(sources)
 
     # storage groups
     storage_keys: dict[str, list[str]] = {}
@@ -769,6 +865,13 @@ def build_schema(arms: list[Arm], meta: dict, template_text: str, dump: dict, so
         if no_effect:
             text_, path_, snippet_ = NO_EFFECT_NOTES[no_effect]
             p["x-msdial-effect"] = {"read_but_unused": True, "statement": text_, "source": sources["MethodFileTemplate"].find_line(snippet_)}
+        if canonical in ISOTOPE_TRACKING_KEYS:
+            if no_effect:
+                raise SystemExit(f"generate_schema: {canonical} is both an isotope tracking key and a no-effect key")
+            p["x-msdial-effect"] = isotope[canonical]
+            desc.append(isotope[canonical]["statement"])
+            if canonical in isotope["_valid"]:
+                p["x-msdial-valid-when-used"] = isotope["_valid"][canonical]
         others = [k for k in storage_keys.get(storage_of(target), []) if k != canonical] if target else []
         if others and arm.kind != "lipid-class-list" and canonical not in ("blank filtering", "fold change for blank filtering", "sample max / blank average", "sample average / blank average"):
             p["x-msdial-same-setting-as"] = others
@@ -816,23 +919,33 @@ def build_schema(arms: list[Arm], meta: dict, template_text: str, dump: dict, so
         raise SystemExit("generate_schema: template and parameter object disagree: " + "; ".join(f"{k}: template {a!r} vs object {b!r}" for k, a, b in mismatches))
 
     lp = sources["LcmsProcess"]
+    ap, ai = sources["AdductIonParser"], sources["AdductIon"]
     refusals = [
-        {"id": "blank-filtering-conflict", "rule": "Both shorthand keys ('Sample max / blank average' and 'Sample average / blank average') applied, or a shorthand key applied together with a different applied 'Blank filtering' or a different applied 'Fold change for blank filtering' (compared as float). Raised after the key record is written.",
+        {"id": "reader-exception",
+         "rule": "An adduct that passes the release's adduct format check but cannot be converted stops the reader on its line: in 'Searched adduct ions', or in an entry of 'Searched lipid class' whose class is an LbmClass name, a charge or multimer count of 2147483648 or more ('Value was either too large or too small for an Int32.'), or one written in decimal digits other than 0-9, which the format check's \\d accepts (for example Arabic-Indic digits in a file with a byte-order mark: 'Input string was not in a correct format.' on net48, \"The input string '<digits>' was not in a correct format.\" on net8); on the Windows net48 build also a multiplier inside the brackets too large for a Double ('Value was either too large or too small for a Double.'). The Console prints the exception, writes no key record and exits with status 1.",
+         "source": ap.find_line('return int.Parse(match.Groups["charge"].Value);'),
+         "checked_at": ai.find_line("var chargeNum = AdductIonParser.GetChargeNumber(adductName);")},
+        {"id": "blank-filtering-conflict", "rule": "Both shorthand keys ('Sample max / blank average' and 'Sample average / blank average') applied, or a shorthand key applied together with a different applied 'Blank filtering' or a different applied 'Fold change for blank filtering' (compared as float). Raised after the key record is written, with the message \"Method file '<file name>': \" followed by the conflict.",
          "source": cp.find_line("private static string? BlankFilteringConflict")},
         {"id": "illegal-path-characters", "runtime": "net48",
-         "rule": "Windows net48 build only: a non-blank library path (MSP, LBM, Text DB, Isotope text DB, the two compound libraries, RT correction peak selection file, automatic RT correction anchor library) holding a character .NET Framework refuses in a path (any of the five characters <, >, |, * and ?, a double quote, or a control character such as a tab) or a colon after the drive letter. Path.GetFullPath throws while the reader resolves the paths, after the key record is written. A non-ASCII character in a file without a byte-order mark is read as '?', so a path with non-ASCII characters is refused too. The net8 build accepts these paths (and then finds no file).",
+         "rule": "Windows net48 build only. The reader resolves each non-blank library path (MSP, LBM, Text DB, Isotope text DB, the two compound libraries, RT correction peak selection file, automatic RT correction anchor library) after the key record is written: it expands environment variables, which on .NET Framework ends the path at its first NUL character, and calls Path.GetFullPath. A path holding a character .NET Framework refuses in a path (any of the five characters <, >, |, * and ?, a double quote, or a control character such as a tab) stops the run with 'Illegal characters in path.', a colon after the drive letter with 'The given path's format is not supported.', and a path that is empty before its first NUL with 'The path is not of a legal form.'. The reader stops at the first such path. A non-ASCII character in a file without a byte-order mark is read as '?', so a path with non-ASCII characters is refused too. The net8 build accepts these characters (and then finds no file). A NUL character inside a path is expected to stop the Linux build ('Null character in path.'); that is inferred from the .NET runtime, not observed with this release.",
          "source": cp.find_line("private static string ResolvePathFromMethodFile("),
          "checked_at": cp.cite(cp.text.index("ResolveFilePaths(param, filepath);", cp.text.index("public static MsdialLcmsParameter ReadForLcmsParameter(")))},
         {"id": "two-rt-corrections", "rule": "'Execute automatic RT correction for alignment' and 'Execute RT correction' both True.", "source": lp.find_line("User-defined RT correction and automatic alignment RT correction cannot be enabled together")},
         {"id": "automatic-rt-correction-needs-alignment", "rule": "'Execute automatic RT correction for alignment' True and 'Together with alignment' False.", "source": lp.find_line("Automatic alignment RT correction requires Together with alignment: True.")},
         {"id": "preview-only-unusable", "rule": "Any non-blank 'Automatic RT correction preview only' line that is neither True nor False.", "source": lp.find_line("is neither True nor False; the run is refused rather than run in full.")},
         {"id": "preview-only-needs-execute", "rule": "'Automatic RT correction preview only' True while 'Execute automatic RT correction for alignment' is False.", "source": lp.find_line("Automatic RT correction preview only requires Execute automatic RT correction for alignment: True.")},
-        {"id": "automatic-rt-correction-settings", "rule": "When automatic RT correction is executed: MS1 tolerance for alignment > 0, RT bin width > 0, match RT tolerance > 0, minimum anchors >= 2, maximum anchors >= minimum anchors, intensity quantile, maximum peak width quantile, minimum sample coverage, reference centrality weight and anchor peak selection RT weight in [0, 1], local support RT window >= 0 (NaN fails every check).",
+        {"id": "automatic-rt-correction-settings", "rule": "When automatic RT correction is executed: MS1 tolerance for alignment > 0, RT bin width > 0, match RT tolerance > 0, minimum anchors >= 2, maximum anchors >= minimum anchors, intensity quantile, maximum peak width quantile, minimum sample coverage, reference centrality weight and anchor peak selection RT weight in [0, 1], local support RT window >= 0 (NaN fails every check). The checks run in this order and the first failure is the only one reported, as an ArgumentOutOfRangeException: 'Automatic alignment RT correction settings cannot be used: ' and the check's text, then \" (Parameter '<name>')\" on net8 or a line 'Parameter name: <name>' on net48, and a line 'Actual value was <value>.'.",
          "source": sources["AutoRt"].find_line("public static void ValidateParameter(AutomaticAlignmentRetentionTimeCorrectionParameter parameter, double mzTolerance)"), "checked_at": lp.find_line("Automatic alignment RT correction settings cannot be used")},
         {"id": "anchor-library-required", "rule": "Automatic RT correction executed with anchor mode UserOnly or Hybrid and a blank 'Automatic RT correction anchor library file path' (a path to a missing or malformed file is refused too, which needs the file to check).",
          "source": sources["AnchorLibrary"].find_line("Automatic RT correction anchor library file path is required when the anchor mode is UserOnly or Hybrid.")},
         {"id": "rt-correction-library-required", "rule": "'Execute RT correction' True and a blank 'Compounds library file path for RT correction' (a missing file, or one with no enabled standard, is refused too, which needs the file to check).",
          "source": sources["RtCorrection"].find_line("Compounds library file path for RT correction is required when Execute RT correction is True.")},
+        {"id": "annotator-settings-path-characters", "runtime": "net48",
+         "rule": "Windows net48 build only: 'MSP annotator settings file path' or 'Text annotator settings file path' holding a double quote, <, >, | or a control character (NUL included) stops the run with 'Illegal characters in path.': these two paths are not resolved like the library paths but passed as read to Path.IsPathRooted, which refuses those characters (*, ? and ':' pass, and the table is then not found). The MSP table is read after the RT correction library check, before the analysis files are read; the Text table after the analysis files are listed, before any data are processed. A preview ('Automatic RT correction preview only: True') reads neither.",
+         "source": cp.find_line("public static List<MspAnnotatorSetting> ReadMspAnnotatorSettings(string filepath, ParameterBase param) {"),
+         "checked_at": [lp.find_line("mspAnnotatorSettings = ConfigParser.ReadMspAnnotatorSettings(methodFile, param);"),
+                        lp.find_line("var textAnnotatorSettings = ConfigParser.ReadTextAnnotatorSettings(methodFile, param);")]},
     ]
 
     schema = OrderedDict()
@@ -870,12 +983,12 @@ def build_schema(arms: list[Arm], meta: dict, template_text: str, dump: dict, so
         ("separator", "The first ':' or '=' on the line, whichever comes first; the value may contain further ':' or '=' (for example a Windows path)."),
         ("comments", "Only whole lines starting with '#'. Text after a value is part of the value."),
         ("trimming", "Key and value are trimmed; then one pair of matching surrounding quotes (\" or ') is removed from the value and it is trimmed again."),
-        ("key_matching", "case-insensitive (lower-cased); internal spacing and punctuation must match exactly"),
+        ("key_matching", "Case-insensitive: the readers switch on the key lower-cased with string.ToLower() of the current culture, a simple per-character case mapping (in a non-Turkish culture a capital I with dot above, U+0130, becomes 'i'); internal spacing and punctuation must match exactly. The key record counts repeats with OrdinalIgnoreCase (simple upper-casing), so two spellings that differ by such a character select the same key without being reported as repeated."),
         ("blank_values", "A key with an empty value is recorded as blank and keeps its default."),
         ("repeated_keys", "last-applied-line-wins: every line is read in order; a blank or unusable later line leaves the earlier value in place. Repeats are counted per spelling, ignoring case, so two different spellings of one setting are not reported as repeated."),
         ("unrecognised_keys", "Recorded as unrecognised and printed as NO EFFECT; never fatal."),
         ("unusable_values", "A recognised key whose value cannot be read is recorded as unusable and keeps its default; never fatal by itself."),
-        ("numbers", "double.TryParse with NumberStyles.Float and the invariant culture: optional sign, '.' as decimal separator, optional exponent, no thousands separators. The net8 build (Linux, the Docker image) also reads NaN and Infinity in any letter case, and reads an overflow such as 1e400 as Infinity; the Windows net48 build records those values as unusable. The numeric types of this schema exclude non-finite values."),
+        ("numbers", "double.TryParse with NumberStyles.Float and the invariant culture: optional sign, '.' as decimal separator, optional exponent, no thousands separators. The net8 build (Linux, the Docker image) also reads NaN and Infinity in any letter case, and reads an overflow such as 1e400 as Infinity; the Windows net48 build records those values as unusable. Both builds accept NUL characters after a number (after any trailing white space), as .NET number parsing does; NaN and Infinity followed by a NUL are unusable. The numeric types of this schema exclude non-finite values."),
         ("relative_paths", "Library paths are resolved against the method file's folder; the working directory is used only when the file is not in the method file's folder but is in the working directory (the Console then says so). Environment variables are expanded. The annotator settings tables are read relative to the method file's folder only. On the Linux image a Windows path such as C:\\x is not rooted and is read as a relative path."),
         ("key_record", "<method stem>.keys.json beside the method file, schema msdial-method-file-keys.v1, with applied, unrecognised, unusable ('key: value'), blank and repeated ({key, lines, used})."),
     ])
@@ -905,6 +1018,12 @@ def main(argv=None) -> int:
         "AnchorLibrary": Source(ANCHOR_LIBRARY_SOURCE, git_show(args.msdial_repo, commit, ANCHOR_LIBRARY_SOURCE)),
         "RtCorrection": Source(RT_CORRECTION_SOURCE, git_show(args.msdial_repo, commit, RT_CORRECTION_SOURCE)),
         "SearchParameter": Source(SEARCH_PARAMETER_SOURCE, git_show(args.msdial_repo, commit, SEARCH_PARAMETER_SOURCE)),
+        "AdductIonParser": Source(ADDUCT_PARSER_SOURCE, git_show(args.msdial_repo, commit, ADDUCT_PARSER_SOURCE)),
+        "AdductIon": Source(ADDUCT_ION_SOURCE, git_show(args.msdial_repo, commit, ADDUCT_ION_SOURCE)),
+        "PeakAligner": Source(PEAK_ALIGNER_SOURCE, git_show(args.msdial_repo, commit, PEAK_ALIGNER_SOURCE)),
+        "IsotopeTracking": Source(ISOTOPE_TRACKING_SOURCE, git_show(args.msdial_repo, commit, ISOTOPE_TRACKING_SOURCE)),
+        "ParameterBase": Source(PARAMETER_BASE_SOURCE, git_show(args.msdial_repo, commit, PARAMETER_BASE_SOURCE)),
+        "LightRunner": Source(LIGHT_RUNNER_SOURCE, git_show(args.msdial_repo, commit, LIGHT_RUNNER_SOURCE)),
     }
     for computed, storage in SQUARE_ROOT_PROPERTIES.items():
         sources["SearchParameter"].find_line(f"get => (float)System.Math.Sqrt({storage});")

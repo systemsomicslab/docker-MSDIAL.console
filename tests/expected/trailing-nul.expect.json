@@ -1,0 +1,21 @@
+{
+ "method_file": "trailing-nul.txt",
+ "exit_code": 1,
+ "findings": [
+  [
+   "warning",
+   "unusable-value",
+   7
+  ],
+  [
+   "warning",
+   "ignored-value",
+   8
+  ],
+  [
+   "warning",
+   "unusable-value",
+   9
+  ]
+ ]
+}

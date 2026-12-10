@@ -1,0 +1,21 @@
+{
+ "method_file": "isotope-tracking.txt",
+ "exit_code": 1,
+ "findings": [
+  [
+   "warning",
+   "isotope-tracking",
+   5
+  ],
+  [
+   "warning",
+   "isotope-tracking-id",
+   6
+  ],
+  [
+   "warning",
+   "isotope-tracking-id",
+   7
+  ]
+ ]
+}

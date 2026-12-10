@@ -1,0 +1,16 @@
+{
+ "method_file": "adduct-charge-overflow.txt",
+ "exit_code": 2,
+ "findings": [
+  [
+   "refusal",
+   "reader-exception",
+   5
+  ],
+  [
+   "warning",
+   "reader-exception-also",
+   6
+  ]
+ ]
+}
