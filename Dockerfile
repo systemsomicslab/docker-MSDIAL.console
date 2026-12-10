@@ -12,7 +12,7 @@ RUN unzip -q /tmp/msdial.zip -d /msdial \
 
 FROM mcr.microsoft.com/dotnet/runtime-deps:8.0-bookworm-slim
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends python3 \
+    && apt-get install -y --no-install-recommends python3 python3-pandas \
     && rm -rf /var/lib/apt/lists/*
 COPY --from=unpack /msdial/ /opt/msdial/
 WORKDIR /data
